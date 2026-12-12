@@ -29,18 +29,50 @@ h2{font-size:clamp(1rem,3vw,1.6rem);font-weight:500;opacity:.9}
 #cd{display:flex;gap:8px;justify-content:center;margin:6px 0}#cd i{width:8px;height:8px;border-radius:50%;background:#fff5}#cd i.on{background:#fff}
 #bars{position:fixed;top:calc(12px + env(safe-area-inset-top));left:calc(12px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));display:flex;gap:4px;z-index:4}
 #bars span{flex:1;height:3px;background:#fff4;border-radius:2px;overflow:hidden}#bars i{display:block;height:100%;background:#fff;width:0}
-#chip{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;display:none;align-items:center;gap:10px;background:#0009;padding:8px 14px;border-radius:99px;font-size:.8rem;backdrop-filter:blur(8px);max-width:50vw}
-#chip img{width:34px;height:34px;border-radius:50%;object-fit:cover;animation:spin 6s linear infinite}
-#mute{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;display:none}
-#lst{position:fixed;right:calc(130px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;display:none}
+#dock{position:fixed;left:calc(14px + env(safe-area-inset-left));right:calc(14px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:4;display:none;align-items:center;gap:10px;pointer-events:none}
+#dock>*{pointer-events:auto}.sp{flex:1}
+#chip{display:none;align-items:center;gap:10px;background:#0009;padding:8px 14px;border-radius:99px;font-size:.8rem;backdrop-filter:blur(8px);min-width:0;max-width:50vw}
+#chiptxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#chip img{width:34px;height:34px;border-radius:50%;object-fit:cover;animation:spin 6s linear infinite;flex:none}
+#lst{margin:0;background:#0009;color:#fff;backdrop-filter:blur(8px);font-size:.8rem;padding:.7em 1.2em;transition:transform .2s,background .2s}#lst:hover{background:#000c;transform:translateY(-1px)}
+#vol{display:flex;align-items:center;gap:6px;background:#0009;border-radius:99px;padding:3px 14px 3px 3px;backdrop-filter:blur(8px)}
+#vol button{margin:0;background:transparent;color:#fff;font-size:.8rem;padding:.6em 1em}
+#vs{-webkit-appearance:none;appearance:none;width:96px;height:4px;border-radius:2px;background:linear-gradient(90deg,#fff var(--p,90%),#ffffff40 var(--p,90%));outline:none;cursor:pointer}
+#vs::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0008}
+#vs::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:#fff}
+@media(max-width:520px){#dock{flex-wrap:wrap}#chip{order:-1;flex:1 0 100%;max-width:100%}#vs{width:72px}}
 #fxn{position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:.68rem;opacity:.45;z-index:4;pointer-events:none}
 #ctl{position:fixed;top:calc(24px + env(safe-area-inset-top));right:calc(12px + env(safe-area-inset-right));z-index:4;display:none;text-align:right;max-width:calc(100vw - 24px)}#ctl button{font-size:.8rem;padding:.5em 1em}
 button{background:#fff;color:#000;border:0;border-radius:99px;padding:.8em 1.6em;font-size:1rem;font-weight:700;cursor:pointer;margin:4px}
 button:disabled{opacity:.5;cursor:default}
-#dr{position:fixed;inset:0;z-index:8;background:#000a;backdrop-filter:blur(10px);display:none;align-items:flex-end;justify-content:center}
-.drp{width:min(560px,100%);max-height:86dvh;background:rgba(14,14,20,.94);border:1px solid #ffffff1f;border-radius:26px 26px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
-#drl{overflow:auto;overscroll-behavior:contain}
-.drh{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.drh .seg{margin:0;flex:1}.drh button{margin:0}
+#dr{position:fixed;inset:0;z-index:8;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;visibility:hidden;backdrop-filter:blur(0);transition:opacity .35s ease,backdrop-filter .35s ease,visibility 0s linear .5s}
+#dr.open{opacity:1;visibility:visible;backdrop-filter:blur(12px);transition:opacity .35s ease,backdrop-filter .35s ease,visibility 0s}
+.drp{position:relative;width:min(620px,100%);max-height:88dvh;display:flex;flex-direction:column;gap:12px;padding:14px 16px calc(16px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:rgba(16,16,24,.95);background:radial-gradient(120% 60% at 50% 0%,color-mix(in srgb,var(--a1,#ff0080) 38%,transparent),transparent 70%),rgba(16,16,24,.95);border:1px solid #ffffff1f;border-bottom:0;box-shadow:0 -20px 60px #0008;transform:translateY(105%);transition:transform .5s cubic-bezier(.22,1,.36,1)}
+#dr.open .drp{transform:none}
+@media(min-width:900px){#dr{align-items:stretch;justify-content:flex-end}.drp{width:min(480px,38vw);max-height:none;height:100%;border-radius:28px 0 0 28px;border:1px solid #ffffff1f;border-right:0;transform:translateX(105%);padding-top:22px}#dr.open .drp{transform:none}.grab{display:none}}
+.grab{height:26px;margin:-6px 0 -8px;display:flex;justify-content:center;align-items:center;touch-action:none;cursor:grab}.grab::before{content:'';width:44px;height:5px;border-radius:3px;background:#ffffff4d}
+.drh{display:flex;align-items:center;justify-content:space-between}.drh h3{font-size:1.35rem;letter-spacing:-.02em}
+.drh .x{margin:0;width:38px;height:38px;padding:0;border-radius:50%;background:#ffffff1f;color:#fff;font-size:1.3rem;line-height:1;transition:transform .25s,background .2s}.drh .x:hover{background:#ffffff33;transform:rotate(90deg)}
+.tabs{position:relative;display:flex;background:#ffffff14;border-radius:14px;padding:4px}
+.tabs button{position:relative;z-index:1;flex:1;margin:0;background:transparent;color:#fff;padding:.55em .8em;font-size:.85rem;border-radius:10px;transition:color .25s}.tabs button.on{color:#000}
+.tabs .pill{position:absolute;top:4px;bottom:4px;left:0;width:0;background:#fff;border-radius:10px;z-index:0;transition:transform .35s cubic-bezier(.22,1,.36,1),width .35s cubic-bezier(.22,1,.36,1)}
+.tabs.sm{width:112px;flex:none}
+.drs{display:flex;gap:10px;align-items:center}
+#drq{flex:1;min-width:0;padding:.65em 1em;border-radius:14px;border:1px solid #ffffff22;background:#00000055;color:#fff;font-size:.9rem;outline:none;user-select:text;transition:border-color .2s,box-shadow .2s}#drq:focus{border-color:#ffffff66;box-shadow:0 0 0 3px #ffffff1a}
+#drl{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -8px;padding:6px 8px;scrollbar-width:thin;mask-image:linear-gradient(#0000,#000 10px,#000 calc(100% - 20px),#0000)}
+#drl.swap{animation:swp .35s ease}@keyframes swp{from{opacity:0}}
+.dri{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;cursor:pointer;opacity:0;transform:translateY(14px);animation:dri .5s cubic-bezier(.22,1,.36,1) forwards;animation-delay:calc(var(--i)*28ms);transition:background .2s,transform .2s}
+@keyframes dri{to{opacity:1;transform:none}}
+.dri:hover{background:#ffffff14}.dri:active{transform:scale(.985)}.dri.now{background:linear-gradient(90deg,#ffffff24,#ffffff08)}
+.drk{width:2.2ch;text-align:right;font-weight:900;opacity:.55;font-variant-numeric:tabular-nums;flex:none}
+.dri .art{width:52px;height:52px;border-radius:10px}
+.drm{flex:1;min-width:0}.drm b,.drm small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.drm small{opacity:.7;font-size:.8rem}
+.drb{display:block;height:3px;border-radius:2px;background:#ffffff1a;margin-top:6px;overflow:hidden}
+.drb u{display:block;height:100%;width:var(--w);text-decoration:none;background:linear-gradient(90deg,var(--a1,#ff0080),#fff);transform-origin:left;animation:grow .9s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*28ms + .15s)}
+.eq{display:none;gap:2px;align-items:flex-end;height:16px;flex:none}.dri.now .eq{display:flex}
+.eq s{width:3px;height:4px;background:#fff;border-radius:2px;text-decoration:none;animation:eqb .9s ease-in-out infinite}.eq s:nth-child(2){animation-delay:.2s}.eq s:nth-child(3){animation-delay:.4s}
+@keyframes eqb{0%,100%{height:4px}50%{height:16px}}
+@media(prefers-reduced-motion:reduce){.drp,#dr,.dri,.drb u,.tabs .pill,.eq s{transition:none!important;animation:none!important}.dri{opacity:1;transform:none}}
 #vo{position:fixed;inset:0;z-index:9;background:#000f;display:none;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:20px}
 #vc{height:min(60vh,480px);width:auto;aspect-ratio:9/16;border-radius:12px}
 #vpick{display:none;gap:8px;flex-wrap:wrap;justify-content:center}#vpick button{margin:0}
@@ -81,8 +113,8 @@ button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 </style></head><body>
 <canvas id='bg'></canvas><div id='bars'></div><div id='stage'></div><div id='fxn'></div>
 <div id='ctl'><button onclick='goHome()'>Home</button><button id='fxb' onclick='toggleFx()'>FX: Varied</button><button onclick='shuf()'>Shuffle FX</button><button onclick='makeVideo()'>Make video</button></div>
-<div id='chip'><img id='chipimg'><span id='chiptxt'></span></div><button id='mute' onclick='mute()'>Sound on</button><button id='lst' onclick='openDr()'>Top list</button>
-<div id='dr'><div class='drp'><div class='drh'><div class='seg' id='drt'><button data-v='songs' class='on'>Songs</button><button data-v='artists'>Artists</button><button data-v='albums'>Albums</button></div><div class='seg' id='drn'><button data-v='25' class='on'>Top 25</button><button data-v='100'>Top 100</button></div><button onclick='closeDr()'>Close</button></div><div id='drl'></div></div></div>
+<div id='dock'><div id='chip'><img id='chipimg'><span id='chiptxt'></span></div><span class='sp'></span><button id='lst' onclick='openDr()'>Top list</button><div id='vol'><button id='mute' onclick='mute()'>Sound</button><input id='vs' type='range' min='0' max='100' value='90' aria-label='Volume'></div></div>
+<div id='dr'><div class='drp' id='drp'><div class='grab' id='grab'></div><div class='drh'><h3>Top list</h3><button class='x' onclick='closeDr()' aria-label='Close'>&times;</button></div><div class='tabs' id='drt'><i class='pill'></i><button data-v='songs' class='on'>Songs</button><button data-v='artists'>Artists</button><button data-v='albums'>Albums</button></div><div class='drs'><input id='drq' type='search' placeholder='Filter'><div class='tabs sm' id='drn'><i class='pill'></i><button data-v='25' class='on'>25</button><button data-v='100'>100</button></div></div><div id='drl'></div></div></div>
 <div id='vo'><canvas id='vc' width='270' height='480'></canvas><p id='vmsg'></p><div id='vpick'><button class='pri' onclick='startVideo(1)'>Full HD 1080x1920</button><button class='pri' onclick='startVideo(2)'>4K 2160x3840</button></div><div><button id='vsave' style='display:none' onclick='saveVid()'>Save video</button><button onclick='closeVid()'>Close</button></div></div>
 <div id='home'><div class='hc'>
 <div class='brand'><span class='dot'></span>NAVIDROME WRAPPED</div>
@@ -102,12 +134,12 @@ button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 <label>Music while you watch</label><div class='seg' data-k='music'><button data-v='on'>On</button><button data-v='off'>Off</button></div>
 <label>Background effects</label><div class='seg' data-k='fx'><button data-v='varied'>Varied</button><button data-v='classic'>Classic</button></div>
 <p class='fine'>This year only uses each track last played date, because Navidrome keeps lifetime play counts rather than a full history.</p>
-<details id='dbg'><summary>Experiments and debug</summary>
+<details id='dbg'><summary>Visual options</summary>
 <label class='chk'><input type='checkbox' data-o='art'> Cover-art colors on slides</label>
-<label class='chk'><input type='checkbox' data-o='morph'> Morphing blobs</label>
 <label class='chk'><input type='checkbox' data-o='beat'> Beat-synced visuals (live playback only)</label>
+<label class='chk'><input type='checkbox' data-o='morph'> Morphing blobs</label>
 <label class='chk'><input type='checkbox' data-o='kin'> Kinetic number one song title</label>
-<p class='fine'>Beat sync needs your server to send CORS headers on audio and is not applied in exported videos.</p></details>
+<p class='fine'>Beat sync needs your server to send CORS headers on audio. If it is blocked, beat sync turns itself off and music plays normally. It is not applied in exported videos.</p></details>
 <div class='h-btns'><button class='ghost' id='back2'>Back</button><button class='pri' id='go2'>Build my Wrapped</button></div>
 </section>
 <section id='p3'>
@@ -117,5 +149,5 @@ button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 </section>
 <p class='fine'>Your password only goes to your own Navidrome server. Nothing is uploaded anywhere else.</p>
 </div></div>
-<script src='fx.js?v=8'></script><script src='cards.js?v=8'></script><script src='app.js?v=8'></script>
+<script src='fx.js?v=9'></script><script src='cards.js?v=8'></script><script src='video.js?v=9'></script><script src='ui.js?v=9'></script><script src='app.js?v=9'></script>
 </body></html>
