@@ -36,6 +36,7 @@ button{background:#fff;color:#000;border:0;border-radius:99px;padding:.8em 1.6em
 button:disabled{opacity:.5;cursor:default}
 #vo{position:fixed;inset:0;z-index:9;background:#000f;display:none;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:20px}
 #vc{height:min(60vh,480px);width:auto;aspect-ratio:9/16;border-radius:12px}
+#vpick{display:none;gap:8px;flex-wrap:wrap;justify-content:center}#vpick button{margin:0}
 #home{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;align-items:flex-start;padding:20px;overflow:auto;user-select:text}
 .hc{width:min(480px,100%);padding:30px 28px;border-radius:28px;background:rgba(12,12,18,.58);backdrop-filter:blur(22px) saturate(1.3);border:1px solid #ffffff1f;box-shadow:0 30px 80px #000a;text-align:left;margin:auto}
 .brand{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.2em;font-weight:800;opacity:.85}
@@ -57,7 +58,7 @@ button.pri{background:linear-gradient(90deg,#ff0080,#7928ca);color:#fff;box-shad
 button.ghost{background:#ffffff1a;color:#fff;border:1px solid #ffffff33}
 button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 .dg{margin-top:12px;font-size:.85rem;display:grid;gap:6px}.dg div{padding:8px 10px;border-radius:10px;background:#ffffff12;line-height:1.35}
-.dg .ok{border-left:3px solid #38ef7d}.dg .bad{border-left:3px solid #ff5f7a;background:#ff5f7a22}
+.dg .ok{border-left:3px solid #38ef7d}.dg .info{border-left:3px solid #7aa7ff}.dg .bad{border-left:3px solid #ff5f7a;background:#ff5f7a22}
 #help{margin-top:14px;font-size:.82rem;opacity:.9}#help summary{cursor:pointer;font-weight:700}#help p{margin:8px 0;line-height:1.4}
 #help pre{background:#00000066;padding:10px;border-radius:10px;overflow:auto;font-size:.75rem;margin:8px 0;white-space:pre-wrap}
 .seg{display:flex;background:#ffffff14;border-radius:12px;padding:4px;margin-top:6px}
@@ -74,7 +75,7 @@ button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 <canvas id='bg'></canvas><div id='bars'></div><div id='stage'></div><div id='fxn'></div>
 <div id='ctl'><button onclick='goHome()'>Home</button><button id='fxb' onclick='toggleFx()'>FX: Varied</button><button onclick='shuf()'>Shuffle FX</button><button onclick='makeVideo()'>Make video</button></div>
 <div id='chip'><img id='chipimg'><span id='chiptxt'></span></div><button id='mute' onclick='mute()'>Sound on</button>
-<div id='vo'><canvas id='vc' width='270' height='480'></canvas><p id='vmsg'></p><div><button id='vsave' style='display:none' onclick='saveVid()'>Save video</button><button onclick='closeVid()'>Close</button></div></div>
+<div id='vo'><canvas id='vc' width='270' height='480'></canvas><p id='vmsg'></p><div id='vpick'><button class='pri' onclick='startVideo(1)'>Full HD 1080x1920</button><button class='pri' onclick='startVideo(2)'>4K 2160x3840</button></div><div><button id='vsave' style='display:none' onclick='saveVid()'>Save video</button><button onclick='closeVid()'>Close</button></div></div>
 <div id='home'><div class='hc'>
 <div class='brand'><span class='dot'></span>NAVIDROME WRAPPED</div>
 <h1 class='h1x'>Your year in music, from <em>your own</em> server.</h1>
@@ -104,7 +105,7 @@ button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 </div></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-let cfg={url:'',user:'',pass:''},S=[],cur=-1,elapsed=0,paused=false,muted=false,ID={},D={},curSong=null,rec=false,cancelled=false,lastVid=null,demo=false,pending=null,homeOn=true;const DUR=9000,VD=7000,VW=1080,VH=1920;
+let cfg={url:'',user:'',pass:''},S=[],cur=-1,elapsed=0,paused=false,muted=false,ID={},D={},curSong=null,rec=false,cancelled=false,lastVid=null,demo=false,pending=null,homeOn=true,RS=1;const DUR=9000,VD=7000,VW=1080,VH=1920;
 const hex=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('');
 const qs=(o={})=>new URLSearchParams({u:cfg.user,p:'enc:'+hex(cfg.pass),v:'1.16.1',c:'wrapped',f:'json',...o});
 const base=()=>cfg.url.replace(/[/]+$/,'')+'/rest/';
@@ -216,8 +217,8 @@ sl._L.forEach((o,i)=>{const it=o.it,a=ez((p-i*160)/700);c.save();c.globalAlpha=a
 if(it.k==='h1'){c.font=F.h1;o.Ls.forEach((l,j)=>c.fillText(l,VW/2,y+j*104))}
 else if(it.k==='h2'){c.font=F.h2;c.globalAlpha=a*.9;o.Ls.forEach((l,j)=>c.fillText(l,VW/2,y+j*60))}
 else if(it.k==='big'){const tx=it.n!=null?Math.round(it.n*ez(p/1600)).toLocaleString():it.t;c.font='bold 340px system-ui';const w=c.measureText(tx).width,sz=Math.min(340,340*940/w);c.font='bold '+sz+'px system-ui';c.textBaseline='middle';c.fillText(tx,VW/2,y+180)}
-else if(it.k==='hero'){const im=it.s&&it.s.coverArt?IM[art(it.s.coverArt,600)]:null,x=(VW-520)/2;c.save();rr(c,x,y,520,520,28);c.clip();if(im)c.drawImage(im,x,y,520,520);else{c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x,y,520,520)}c.restore()}
-else if(it.k==='rows'){it.a.forEach((r,j)=>{const yy=y+j*146,x=70;c.fillStyle='rgba(255,255,255,.14)';rr(c,x,yy,940,130,24);c.fill();c.textAlign='left';c.fillStyle='rgba(255,255,255,.7)';c.font='bold 54px system-ui';c.fillText(String(j+1),x+30,yy+36);const im=r.s&&r.s.coverArt?IM[art(r.s.coverArt,120)]:null;c.save();rr(c,x+110,yy+15,100,100,14);c.clip();if(im)c.drawImage(im,x+110,yy+15,100,100);else{c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x+110,yy+15,100,100)}c.restore();c.fillStyle='#fff';c.font='bold 40px system-ui';c.fillText(fit(c,r.t,670),x+235,yy+22);c.globalAlpha=a*.75;c.font='30px system-ui';c.fillText(fit(c,r.sub,670),x+235,yy+74);c.globalAlpha=a});c.textAlign='center'}
+else if(it.k==='hero'){const im=it.s&&it.s.coverArt?IM[art(it.s.coverArt,600*RS)]:null,x=(VW-520)/2;c.save();rr(c,x,y,520,520,28);c.clip();if(im)c.drawImage(im,x,y,520,520);else{c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x,y,520,520)}c.restore()}
+else if(it.k==='rows'){it.a.forEach((r,j)=>{const yy=y+j*146,x=70;c.fillStyle='rgba(255,255,255,.14)';rr(c,x,yy,940,130,24);c.fill();c.textAlign='left';c.fillStyle='rgba(255,255,255,.7)';c.font='bold 54px system-ui';c.fillText(String(j+1),x+30,yy+36);const im=r.s&&r.s.coverArt?IM[art(r.s.coverArt,120*RS)]:null;c.save();rr(c,x+110,yy+15,100,100,14);c.clip();if(im)c.drawImage(im,x+110,yy+15,100,100);else{c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x+110,yy+15,100,100)}c.restore();c.fillStyle='#fff';c.font='bold 40px system-ui';c.fillText(fit(c,r.t,670),x+235,yy+22);c.globalAlpha=a*.75;c.font='30px system-ui';c.fillText(fit(c,r.sub,670),x+235,yy+74);c.globalAlpha=a});c.textAlign='center'}
 else if(it.k==='bars'){it.a.forEach((g,j)=>{const yy=y+j*112,x=70;c.textAlign='left';c.font='bold 44px system-ui';c.fillText(fit(c,g.t+'  -  '+g.sub,940),x,yy);c.fillStyle='#fff';rr(c,x,yy+62,Math.max(30,940*g.v*ez((p-300)/1000)),26,13);c.fill()});c.textAlign='center'}
 c.restore();y+=o.h+36})}
 const closeVid=()=>{$('#vo').style.display='none';cancelled=true},saveVid=()=>{if(!lastVid)return;const a=document.createElement('a');a.href=lastVid.url;a.download='my-wrapped.mp4';a.click()};
@@ -229,33 +230,37 @@ S.forEach((sl,i)=>{const l=segs[segs.length-1];if(l&&l.song.id===sl.s.id)l.n++;e
 for(const g of segs){if(!(g.song.id in bufs)){vm.textContent='Fetching audio: '+g.song.title;try{bufs[g.song.id]=demo?null:await decodeSong(g.song)}catch(e){bufs[g.song.id]=null}}}
 let ok=0;segs.forEach((g,gi)=>{const b=bufs[g.song.id];if(!b)return;const last=gi===segs.length-1,dur=g.n*VD/1000+(last?0:.5),o0=Math.max(0,Math.min(b.duration*.3,b.duration-dur-.1)),src=off.createBufferSource(),gn=off.createGain(),end=g.start+dur,fo=last?1.2:.5;src.buffer=b;src.connect(gn);gn.connect(off.destination);gn.gain.setValueAtTime(0,g.start);gn.gain.linearRampToValueAtTime(.9,g.start+.5);gn.gain.setValueAtTime(.9,Math.max(g.start+.5,end-fo));gn.gain.linearRampToValueAtTime(0,end);src.start(g.start,o0,dur);ok++});
 vm.textContent='Mixing audio...';return ok?await off.startRendering():null}
-async function makeVideo(){if(rec||!S.length)return;if(!window.VideoEncoder||!window.OfflineAudioContext){$('#vo').style.display='flex';$('#vmsg').textContent='This browser has no WebCodecs support. Use current Chrome, Edge or Safari.';return}
-cancelled=false;rec=true;LP.a.forEach(a=>{clearInterval(a._f);a.pause();a.volume=0});curSong=null;$('#vo').style.display='flex';$('#vsave').style.display='none';const vm=$('#vmsg'),pv=$('#vc').getContext('2d');let err=null;
+function makeVideo(){if(rec||!S.length)return;cancelled=false;$('#vo').style.display='flex';$('#vsave').style.display='none';const vm=$('#vmsg');
+if(!window.VideoEncoder||!window.OfflineAudioContext){$('#vpick').style.display='none';vm.textContent='This browser has no WebCodecs support. Use current Chrome, Edge or Safari.';return}
+$('#vpick').style.display='flex';vm.textContent='Choose a quality. 4K takes several times longer and makes a much larger file.'}
+async function startVideo(sc){if(rec||!S.length)return;
+cancelled=false;rec=true;RS=sc;const W2=VW*sc,H2=VH*sc;$('#vpick').style.display='none';LP.a.forEach(a=>{clearInterval(a._f);a.pause();a.volume=0});curSong=null;$('#vsave').style.display='none';const vm=$('#vmsg'),pv=$('#vc').getContext('2d');let err=null;
 try{vm.textContent='Loading encoder...';await loadLib(['https://cdn.jsdelivr.net/npm/mp4-muxer@5/build/mp4-muxer.js','https://unpkg.com/mp4-muxer@5/build/mp4-muxer.js']);
-vm.textContent='Loading cover art...';const urls=new Set();S.forEach(sl=>sl.items.forEach(it=>{if(it.k==='hero'&&it.s&&it.s.coverArt)urls.add(art(it.s.coverArt,600));if(it.k==='rows')it.a.forEach(r=>r.s&&r.s.coverArt&&urls.add(art(r.s.coverArt,120)))}));
+vm.textContent='Loading cover art...';const urls=new Set();S.forEach(sl=>sl.items.forEach(it=>{if(it.k==='hero'&&it.s&&it.s.coverArt)urls.add(art(it.s.coverArt,600*sc));if(it.k==='rows')it.a.forEach(r=>r.s&&r.s.coverArt&&urls.add(art(r.s.coverArt,120*sc)))}));
 await Promise.all([...urls].map(async u=>{IM[u]=await imgFor(u)}));S.forEach(s=>s._L=null);
 let abuf=null;try{abuf=await mixAudio(vm)}catch(e){abuf=null}
 let ac=null;if(abuf&&window.AudioEncoder){for(const cd of [['mp4a.40.2','aac'],['opus','opus']]){try{const sp=await AudioEncoder.isConfigSupported({codec:cd[0],sampleRate:48000,numberOfChannels:2,bitrate:192000});if(sp.supported){ac=cd;break}}catch(e){}}}
-let vcfg=null;for(const cd of ['avc1.640028','avc1.4d0028','avc1.42002a','avc1.420028']){const cf={codec:cd,width:VW,height:VH,bitrate:9000000,framerate:30};try{const sp=await VideoEncoder.isConfigSupported(cf);if(sp.supported){vcfg=cf;break}}catch(e){}}
-if(!vcfg)throw new Error('H.264 encoding is not supported in this browser');
-const target=new Mp4Muxer.ArrayBufferTarget(),muxer=new Mp4Muxer.Muxer({target,video:{codec:'avc',width:VW,height:VH},audio:ac?{codec:ac[1],numberOfChannels:2,sampleRate:48000}:undefined,fastStart:'in-memory',firstTimestampBehavior:'offset'});
+let vcfg=null;const cl=sc>1?['avc1.640033','avc1.4d0033','avc1.640032']:['avc1.640028','avc1.4d0028','avc1.42002a','avc1.420028'],br=sc>1?32000000:9000000;
+for(const cd of cl){const cf={codec:cd,width:W2,height:H2,bitrate:br,framerate:30};try{const sp=await VideoEncoder.isConfigSupported(cf);if(sp.supported){vcfg=cf;break}}catch(e){}}
+if(!vcfg)throw new Error(sc>1?'This browser or GPU cannot encode 4K H.264. Try Full HD.':'H.264 encoding is not supported in this browser');
+const target=new Mp4Muxer.ArrayBufferTarget(),muxer=new Mp4Muxer.Muxer({target,video:{codec:'avc',width:W2,height:H2},audio:ac?{codec:ac[1],numberOfChannels:2,sampleRate:48000}:undefined,fastStart:'in-memory',firstTimestampBehavior:'offset'});
 if(ac){vm.textContent='Encoding audio...';const ae=new AudioEncoder({output:(ch,mt)=>muxer.addAudioChunk(ch,mt),error:e=>{err=e}});ae.configure({codec:ac[0],sampleRate:48000,numberOfChannels:2,bitrate:192000});const L0=abuf.getChannelData(0),R0=abuf.getChannelData(1),cs0=4800;for(let o=0;o<abuf.length;o+=cs0){const n=Math.min(cs0,abuf.length-o),d=new Float32Array(n*2);d.set(L0.subarray(o,o+n),0);d.set(R0.subarray(o,o+n),n);const ad=new AudioData({format:'f32-planar',sampleRate:48000,numberOfFrames:n,numberOfChannels:2,timestamp:Math.round(o/48000*1e6),data:d});ae.encode(ad);ad.close()}await ae.flush();ae.close()}
 const ve=new VideoEncoder({output:(ch,mt)=>muxer.addVideoChunk(ch,mt),error:e=>{err=e}});ve.configure(vcfg);
-const fc=document.createElement('canvas');fc.width=VW;fc.height=VH;const vx=fc.getContext('2d'),V=mkSt(L.mode,S[0].fx);V.lr=.06;V.pal=S[0].p.map(hx);V.tgt=S[0].p.map(hx);
+const fc=document.createElement('canvas');fc.width=W2;fc.height=H2;const vx=fc.getContext('2d'),V=mkSt(L.mode,S[0].fx);V.lr=.06;V.pal=S[0].p.map(hx);V.tgt=S[0].p.map(hx);
 const fps=30,N=Math.ceil(S.length*VD/1000*fps),t00=performance.now();let si=-1;
 for(let f=0;f<N;f++){if(cancelled||err)break;const t=f*1000/fps,i=Math.min(S.length-1,Math.floor(t/VD));
 if(i!==si){si=i;V.tgt=S[i].p.map(hx);setFx(V,S[i].fx,t)}
-frame(vx,VW,VH,t,V);const sl=S[i];renderSlide(vx,sl,t-i*VD);
+vx.setTransform(sc,0,0,sc,0,0);frame(vx,VW,VH,t,V);const sl=S[i];renderSlide(vx,sl,t-i*VD);
 for(let k=0;k<S.length;k++){const bw=(VW-60)/S.length;vx.fillStyle='rgba(255,255,255,.3)';vx.fillRect(30+k*bw,40,bw-8,8);vx.fillStyle='#fff';vx.fillRect(30+k*bw,40,(bw-8)*(k<i?1:k===i?(t-i*VD)/VD:0),8)}
 vx.globalAlpha=.8;vx.fillStyle='#fff';vx.font='32px system-ui';vx.textAlign='center';vx.textBaseline='top';vx.fillText(fit(vx,sl.s.title+' - '+sl.s.artist,940),VW/2,VH-110);vx.globalAlpha=1;
 const vf=new VideoFrame(fc,{timestamp:Math.round(f*1e6/fps),duration:Math.round(1e6/fps)});ve.encode(vf,{keyFrame:f%60===0});vf.close();
-while(ve.encodeQueueSize>8)await yieldUI();
-if(f%6===0){pv.drawImage(fc,0,0,270,480);const el=(performance.now()-t00)/1000,eta=f?Math.round(el/f*(N-f)):0;vm.textContent='Rendering '+Math.round(f/N*100)+'%  -  about '+eta+'s left';await yieldUI()}}
+while(ve.encodeQueueSize>(sc>1?3:8))await yieldUI();
+if(f%6===0){pv.drawImage(fc,0,0,270,480);const el=(performance.now()-t00)/1000,eta=f?Math.round(el/f*(N-f)):0;vm.textContent='Rendering '+(sc>1?'4K ':'')+Math.round(f/N*100)+'%  -  about '+eta+'s left';await yieldUI()}}
 if(err)throw err;if(cancelled){try{ve.close()}catch(e){}return}
 vm.textContent='Finishing MP4...';await ve.flush();ve.close();muxer.finalize();
-const blob=new Blob([target.buffer],{type:'video/mp4'});lastVid={url:URL.createObjectURL(blob)};vm.textContent='Done - '+(blob.size/1048576).toFixed(1)+' MB, 1080x1920 H.264'+(ac?' + audio':' (no audio)');$('#vsave').style.display='inline-block';saveVid()}
+const blob=new Blob([target.buffer],{type:'video/mp4'});lastVid={url:URL.createObjectURL(blob)};vm.textContent='Done - '+(blob.size/1048576).toFixed(1)+' MB, '+W2+'x'+H2+' H.264'+(ac?' + audio':' (no audio)');$('#vsave').style.display='inline-block';saveVid()}
 catch(e){vm.textContent='Video export failed: '+(e&&e.message?e.message:e)}
-finally{rec=false;if(!homeOn&&cur>=0)show(cur)}}
+finally{rec=false;RS=1;$('#vpick').style.display='flex';if(!homeOn&&cur>=0)show(cur)}}
 const CP=[['#7928ca','#ff0080'],['#f7971e','#d4145a'],['#0072ff','#00c6ff'],['#11998e','#38ef7d'],['#ff6a00','#ee0979']];
 const cim=(s,z)=>s&&s.coverArt?IM[art(s.coverArt,z)]||null:null;
 const txt=(c,t,x,y,f,fill,al,a)=>{c.font=f;c.fillStyle=fill;c.textAlign=al||'left';c.textBaseline='top';c.globalAlpha=a==null?1:a;c.fillText(t,x,y);c.globalAlpha=1};
@@ -307,18 +312,18 @@ const PALS=[['#ff0080','#7928ca','#00c6ff'],['#f7971e','#d4145a','#ff0080'],['#1
 let ht=null;function homeLoop(on){clearInterval(ht);if(on){const f=()=>{L.tgt=PALS[Math.floor(Math.random()*PALS.length)].map(hx);setFx(L,LIB[Math.floor(Math.random()*LIB.length)])};f();ht=setInterval(f,7000)}}
 function pane(n){[1,2,3].forEach(i=>$('#p'+i).style.display=i===n?'block':'none');document.querySelectorAll('#stp b').forEach((b,i)=>b.classList.toggle('on',i<n))}
 function syncSeg(){document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===OPT[g.dataset.k])))}
-const helpHtml=()=>`<p>Browsers only let this page read your server when it is served over HTTPS and allows this site as an origin.</p><p><b>1. HTTPS.</b> Put Navidrome behind a reverse proxy with a real certificate, such as Caddy, Nginx Proxy Manager or Tailscale HTTPS.</p><p><b>2. CORS.</b> Add this header in the proxy for this site (${esc(location.origin)}):</p><pre>Caddy:
+const helpHtml=()=>`<p>This page is on HTTPS, and browsers treat requests to a plain http server as mixed content. You have three ways to deal with that.</p><p><b>A. Allow it in the browser.</b> Recent Chrome asks permission to reach your local network, and Allow lifts the mixed content block for those requests. Otherwise open the lock icon, then Site settings, and set Insecure content to Allow. This is per browser.</p><p><b>B. Serve Navidrome over HTTPS</b> with a reverse proxy and a real certificate, such as Caddy, Nginx Proxy Manager or Tailscale HTTPS.</p><p><b>C. Run this page locally</b> on http://localhost, which browsers treat as trustworthy.</p><p><b>CORS.</b> Whichever you pick, your server must allow this site. Add this header in the proxy (${esc(location.origin)}):</p><pre>Caddy:
   header Access-Control-Allow-Origin ${esc(location.origin)}
 
 Nginx:
-  add_header Access-Control-Allow-Origin ${esc(location.origin)} always;</pre><p>Then enter the full address, for example https://music.example.com, with nothing after it.</p>`;
+  add_header Access-Control-Allow-Origin ${esc(location.origin)} always;</pre><p>Enter the full address, for example https://music.example.com, with nothing after it.</p>`;
 function readCfg(){cfg={url:$('#u').value.trim(),user:$('#n').value.trim(),pass:$('#p').value}}
 async function diag(){const out=[];let url;try{url=new URL(cfg.url)}catch(e){return{ok:false,out:[['bad','That does not look like a full address. Start with https:// or http://']]}}
-const local=['localhost','127.0.0.1'].includes(url.hostname);
-if(location.protocol==='https:'&&url.protocol==='http:'&&!local)return{ok:false,help:true,out:[['bad','This page is served over HTTPS, so browsers block plain http servers. Put Navidrome behind HTTPS (see Connection help).']]};
-out.push(['ok',url.protocol==='https:'?'Secure connection (HTTPS)':'Local connection']);
+const local=['localhost','127.0.0.1'].includes(url.hostname),mixed=location.protocol==='https:'&&url.protocol==='http:'&&!local;
+out.push(['ok',url.protocol==='https:'?'Secure connection (HTTPS)':'Plain http connection']);
+if(mixed)out.push(['info','This page is HTTPS and your server is plain http. If the browser asks to access devices on your local network, choose Allow.']);
 try{await api('ping');out.push(['ok','Server reachable and cross-origin access allowed']);out.push(['ok','Logged in as '+cfg.user])}
-catch(e){let m=e.message||'Login failed',help=false;if(e instanceof TypeError){m='Could not reach the server. It may be offline, unreachable from this device, or blocking cross-origin requests (CORS).';help=true}else if(e.name==='SyntaxError'){m='The server answered, but not with Navidrome data. Check the address and remove any path such as /app.';help=true}out.push(['bad',m]);return{ok:false,out,help}}
+catch(e){let m=e.message||'Login failed',help=false;if(e instanceof TypeError){m=mixed?'The browser blocked the request or the server could not be reached. For an http server, open the lock icon in the address bar, choose Site settings, and set Local network access (or Insecure content) to Allow, then reload. Otherwise check the address and CORS.':'Could not reach the server. It may be offline, unreachable from this device, or blocking cross-origin requests (CORS).';help=true}else if(e.name==='SyntaxError'){m='The server answered, but not with Navidrome data. Check the address and remove any path such as /app.';help=true}out.push(['bad',m]);return{ok:false,out,help}}
 return{ok:true,out}}
 async function connect(){demo=false;readCfg();const b=$('#go1');b.disabled=true;b.textContent='Checking...';$('#diag').innerHTML='';const r=await diag();$('#diag').innerHTML=r.out.map(o=>`<div class='${o[0]}'>${esc(o[1])}</div>`).join('');if(r.help)$('#help').open=true;b.disabled=false;b.textContent=r.ok?'Continue':'Try again';
 if(r.ok){localStorage.setItem('nd',JSON.stringify({url:cfg.url,user:cfg.user,rm:$('#rm').checked}));if($('#rm').checked)localStorage.setItem('ndp',hex(cfg.pass));else localStorage.removeItem('ndp');await sleep(600);pane(2)}}
