@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Wrapped</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#111;color:#fff;overflow:hidden}
+.slide{position:fixed;inset:0;display:none;flex-direction:column;justify-content:center;padding:8vw;animation:f .5s}
+.slide.on{display:flex}@keyframes f{from{opacity:0;transform:translateY(20px)}}
+h1{font-size:clamp(2rem,7vw,5rem);margin:0 0 1rem}h2{opacity:.8;font-weight:400}
+.big{font-size:clamp(3rem,14vw,10rem);font-weight:800;line-height:1}
+ol{font-size:clamp(1.1rem,3vw,2rem);padding-left:1.5em}li{margin:.4em 0}li small{opacity:.6}
+.nav{position:fixed;bottom:20px;left:0;right:0;text-align:center;z-index:9}
+button{background:#fff;color:#000;border:0;border-radius:99px;padding:.7em 1.4em;font-size:1rem;cursor:pointer;margin:0 4px}
+input{display:block;width:100%;max-width:400px;margin:.5em 0;padding:.7em;border-radius:8px;border:0;font-size:1rem}
+.c0{background:linear-gradient(135deg,#ff0080,#7928ca)}.c1{background:linear-gradient(135deg,#00c6ff,#0072ff)}
+.c2{background:linear-gradient(135deg,#f7971e,#d4145a)}.c3{background:linear-gradient(135deg,#11998e,#38ef7d);color:#000}
+.c4{background:linear-gradient(135deg,#8e2de2,#4a00e0)}.c5{background:linear-gradient(135deg,#ee0979,#ff6a00)}
+</style></head><body>
+<div id="app"></div><div class="nav" id="nav" style="display:none">
+<button onclick="go(-1)">←</button><button onclick="go(1)">→</button></div>
+<script>
+const $=s=>document.querySelector(s);let cur=0,slides=[];
+const saved=JSON.parse(localStorage.getItem('nd')||'{}');
+
+function login(){
+  $('#app').innerHTML=`<div class="slide on c4"><h1>Your Wrapped</h1>
+  <input id="u" placeholder="Navidrome URL (https://...)" value="${saved.url||''}">
+  <input id="n" placeholder="Username" value="${saved.user||''}">
+  <input id="p" type="password" placeholder="Password">
+  <label><input type="checkbox" id="y" style="display:inline;width:auto"> Only tracks last played this year</label><br><br>
+  <button onclick="start()">Generate</button><p id="msg"></p></div>`;
+}
+async function api(cfg,ep,params={}){
+  const q=new URLSearchParams({u:cfg.user,p:'enc:'+[...new TextEncoder().encode(cfg.pass)].map(b=>b.toString(16).padStart(2,'0')).join(''),
+    v:'1.16.1',c:'wrapped',f:'json',...params});
+  const r=await fetch(`${cfg.url.replace(/\/$/,'')}/rest/${ep}?${q}`);
+  const j=(await r.json())['subsonic-response'];
+  if(j.status!=='ok')throw new Error(j.error?.message||'API error');return j;
+}
+async function start(){
+  const cfg={url:$('#u').value.trim(),user:$('#n').value.trim(),pass:$('#p').value};
+  const yearOnly=$('#y').checked;
+  localStorage.setItem('nd',JSON.stringify({url:cfg.url,user:cfg.user}));
+  $('#msg').textContent='Loading library...';
+  try{
+    await api(cfg,'ping');
+    let songs=[],off=0;
+    while(true){
+      const j=await api(cfg,'search3',{query:'""',songCount:500,songOffset:off,artistCount:0,albumCount:0});
+      const s=j.searchResult3?.song||[];songs.push(...s);off+=500;
+      $('#msg').textContent=`Loaded ${songs.length} tracks...`;
+      if(s.length<500)break;
+    }
+    const yr=new Date().getFullYear();
+    songs=songs.filter(s=>s.playCount>0&&(!yearOnly||(s.played&&new Date(s.played).getFullYear()===yr)));
+    build(songs,yr);
+  }catch(e){$('#msg').textContent='Error: '+e.message}
+}
+function tally(songs,key,w=s=>s.playCount){
+  const m={};songs.forEach(s=>{const k=key(s);if(k)m[k]=(m[k]||0)+w(s)});
+  return Object.entries(m).sort((a,b)=>b[1]-a[1]);
+}
+function build(songs,yr){
+  const plays=songs.reduce((a,s)=>a+s.playCount,0);
+  const mins=Math.round(songs.reduce((a,s)=>a+s.playCount*(s.duration||0),0)/60);
+  const topSongs=[...songs].sort((a,b)=>b.playCount-a.playCount).slice(0,5);
+  const artists=tally(songs,s=>s.artist).slice(0,5);
+  const albums=tally(songs,s=>s.album?`${s.album} — ${s.artist}`:null).slice(0,5);
+  const genres=tally(songs,s=>s.genre).slice(0,5);
+  const starred=songs.filter(s=>s.starred).length;
+  const list=(a,fmt)=>`<ol>${a.map(fmt).join('')}</ol>`;
+  const S=[
+    `<h2>${yr}</h2><h1>Your Wrapped</h1><h2>Let's see what you played.</h2>`,
+    `<h2>You played</h2><div class="big">${plays.toLocaleString()}</div><h2>tracks across ${songs.length.toLocaleString()} unique songs</h2>`,
+    `<h2>Total listening time</h2><div class="big">${mins.toLocaleString()}</div><h2>minutes (~${(mins/1440).toFixed(1)} days)</h2>`,
+    `<h1>Top Songs</h1>${list(topSongs,s=>`<li>${s.title} <small>${s.artist} · ${s.playCount}×</small></li>`)}`,
+    `<h1>Top Artists</h1>${list(artists,([n,c])=>`<li>${n} <small>${c} plays</small></li>`)}`,
+    `<h1>Top Albums</h1>${list(albums,([n,c])=>`<li>${n} <small>${c} plays</small></li>`)}`,
+    `<h1>Top Genres</h1>${list(genres,([n,c])=>`<li>${n} <small>${c} plays</small></li>`)}`,
+    `<h2>#1 song</h2><div class="big" style="font-size:clamp(2rem,9vw,6rem)">${topSongs[0]?.title||'—'}</div><h2>${topSongs[0]?.artist||''} · ${topSongs[0]?.playCount||0} plays</h2><p>${starred} of these are starred ★</p>`
+  ];
+  $('#app').innerHTML=S.map((h,i)=>`<div class="slide c${i%6}">${h}</div>`).join('');
+  slides=[...document.querySelectorAll('.slide')];cur=0;$('#nav').style.display='block';show();
+}
+function show(){slides.forEach((s,i)=>s.classList.toggle('on',i===cur))}
+function go(d){cur=Math.max(0,Math.min(slides.length-1,cur+d));show()}
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+login();
+</script></body></html>
