@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>My Wrapped</title>
+<html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Navidrome Wrapped</title>
 <style>
 *{box-sizing:border-box;margin:0}html,body{height:100%}body{font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#000;color:#fff;overflow:hidden;user-select:none}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
@@ -33,21 +33,78 @@ h2{font-size:clamp(1rem,3vw,1.6rem);font-weight:500;opacity:.9}
 #fxn{position:fixed;bottom:4px;left:0;right:0;text-align:center;font-size:.68rem;opacity:.45;z-index:4;pointer-events:none}
 #ctl{position:fixed;top:24px;right:12px;z-index:4;display:none}#ctl button{font-size:.8rem;padding:.5em 1em}
 button{background:#fff;color:#000;border:0;border-radius:99px;padding:.8em 1.6em;font-size:1rem;font-weight:700;cursor:pointer;margin:4px}
-#login{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:20px;background:#000b;backdrop-filter:blur(14px)}
-#login>*{width:min(400px,100%)}input{padding:.8em;border-radius:8px;border:0;font-size:1rem}
+button:disabled{opacity:.5;cursor:default}
 #vo{position:fixed;inset:0;z-index:9;background:#000f;display:none;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:20px}
 #vc{height:min(60vh,480px);width:auto;aspect-ratio:9/16;border-radius:12px}
+#home{position:fixed;inset:0;z-index:6;display:flex;justify-content:center;align-items:flex-start;padding:20px;overflow:auto;user-select:text}
+.hc{width:min(480px,100%);padding:30px 28px;border-radius:28px;background:rgba(12,12,18,.58);backdrop-filter:blur(22px) saturate(1.3);border:1px solid #ffffff1f;box-shadow:0 30px 80px #000a;text-align:left;margin:auto}
+.brand{display:flex;align-items:center;gap:10px;font-size:.72rem;letter-spacing:.2em;font-weight:800;opacity:.85}
+.dot{width:12px;height:12px;border-radius:50%;background:linear-gradient(135deg,#ff0080,#00c6ff);box-shadow:0 0 14px #ff0080}
+.h1x{font-size:clamp(1.9rem,6vw,2.6rem);font-weight:900;letter-spacing:-.03em;line-height:1.08;margin:14px 0 8px}
+.h1x em{font-style:normal;background:linear-gradient(90deg,#ff5fa8,#7aa7ff,#5ff0c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:.95rem;opacity:.75;line-height:1.45}
+.stp{display:flex;gap:6px;margin:18px 0 4px}.stp b{flex:1;font-size:.72rem;padding:7px 0;text-align:center;border-radius:99px;background:#ffffff14;opacity:.55;font-weight:700}.stp b.on{background:#fff;color:#000;opacity:1}
+#home section{display:none}
+#home label{display:block;font-size:.78rem;font-weight:700;opacity:.9;margin-top:14px}
+#home input[type=text],#home input[type=password]{display:block;width:100%;margin-top:6px;padding:.85em 1em;border-radius:12px;border:1px solid #ffffff26;background:#00000055;color:#fff;font-size:1rem}
+#home input:focus{outline:2px solid #7aa7ff;border-color:transparent}
+.h-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:440px){.h-two{grid-template-columns:1fr}}
+.pw{display:flex;gap:6px;align-items:center}.pw input{flex:1;min-width:0}
+#home label.chk{display:flex;align-items:center;gap:8px;font-weight:500;opacity:.8}
+.h-btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}.h-btns button{margin:0;flex:1}
+button.pri{background:linear-gradient(90deg,#ff0080,#7928ca);color:#fff;box-shadow:0 8px 24px #ff008055}
+button.ghost{background:#ffffff1a;color:#fff;border:1px solid #ffffff33}
+button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
+.dg{margin-top:12px;font-size:.85rem;display:grid;gap:6px}.dg div{padding:8px 10px;border-radius:10px;background:#ffffff12;line-height:1.35}
+.dg .ok{border-left:3px solid #38ef7d}.dg .bad{border-left:3px solid #ff5f7a;background:#ff5f7a22}
+#help{margin-top:14px;font-size:.82rem;opacity:.9}#help summary{cursor:pointer;font-weight:700}#help p{margin:8px 0;line-height:1.4}
+#help pre{background:#00000066;padding:10px;border-radius:10px;overflow:auto;font-size:.75rem;margin:8px 0;white-space:pre-wrap}
+.seg{display:flex;background:#ffffff14;border-radius:12px;padding:4px;margin-top:6px}
+.seg button{flex:1;margin:0;padding:.6em;background:transparent;color:#fff;font-size:.85rem;border-radius:9px}.seg button.on{background:#fff;color:#000}
+.fine{font-size:.74rem;opacity:.6;margin-top:14px;line-height:1.4}
+.err{color:#ff8da0;font-size:.88rem;margin-top:10px}
+#sl{list-style:none;padding:0;margin:16px 0}#sl li{padding:8px 0;display:flex;gap:10px;align-items:center;opacity:.45;font-size:.92rem}
+#sl li.act{opacity:1}#sl li.done{opacity:.9}#sl li i{width:18px;height:18px;border-radius:50%;border:2px solid #fff6;flex:none}
+#sl li.act i{border-top-color:#fff;animation:spin 1s linear infinite}#sl li.done i{background:#38ef7d;border-color:#38ef7d}
+#pb{height:6px;background:#ffffff1f;border-radius:3px;overflow:hidden}#pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff0080,#00c6ff);transition:width .3s}
+.rdy{font-size:1.5rem;font-weight:800;margin-top:16px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.tiles div{background:#ffffff14;border-radius:12px;padding:12px 6px;text-align:center}.tiles b{display:block;font-size:1.3rem}.tiles small{opacity:.65;font-size:.64rem;letter-spacing:.06em}
 </style></head><body>
 <canvas id='bg'></canvas><div id='bars'></div><div id='stage'></div><div id='fxn'></div>
-<div id='ctl'><button id='fxb' onclick='toggleFx()'>FX: Varied</button><button onclick='shuf()'>Shuffle FX</button><button onclick='makeVideo()'>Make video</button></div>
+<div id='ctl'><button onclick='goHome()'>Home</button><button id='fxb' onclick='toggleFx()'>FX: Varied</button><button onclick='shuf()'>Shuffle FX</button><button onclick='makeVideo()'>Make video</button></div>
 <div id='chip'><img id='chipimg'><span id='chiptxt'></span></div><button id='mute' onclick='mute()'>Sound on</button>
 <div id='vo'><canvas id='vc' width='270' height='480'></canvas><p id='vmsg'></p><div><button id='vsave' style='display:none' onclick='saveVid()'>Save video</button><button onclick='closeVid()'>Close</button></div></div>
-<div id='login'><h1>Your Wrapped</h1><input id='u' placeholder='Navidrome URL (https://...)'><input id='n' placeholder='Username'><input id='p' type='password' placeholder='Password'>
-<label><input type='checkbox' id='y' style='width:auto'> Only tracks last played this year</label><button onclick='start()'>Generate</button><p id='msg'></p></div>
+<div id='home'><div class='hc'>
+<div class='brand'><span class='dot'></span>NAVIDROME WRAPPED</div>
+<h1 class='h1x'>Your year in music, from <em>your own</em> server.</h1>
+<p class='sub'>A Spotify Wrapped style story built from your Navidrome library. Songs stream from your server and everything runs in this browser.</p>
+<div class='stp' id='stp'><b class='on'>1 Connect</b><b>2 Tune</b><b>3 Play</b></div>
+<section id='p1'>
+<label>Server address<input id='u' type='text' placeholder='https://music.example.com' autocomplete='url'></label>
+<div class='h-two'><label>Username<input id='n' type='text' autocomplete='username'></label><label>Password<div class='pw'><input id='p' type='password' autocomplete='current-password'><button type='button' class='ghost sm' id='pwb'>Show</button></div></label></div>
+<label class='chk'><input type='checkbox' id='rm'> Remember password on this device</label>
+<div class='dg' id='diag'></div>
+<div class='h-btns'><button class='pri' id='go1'>Connect</button><button class='ghost' id='demo'>Try demo</button></div>
+<details id='help'><summary>Connection help</summary><div id='helpbody'></div></details>
+</section>
+<section id='p2'>
+<label>Play counts</label><div class='seg' data-k='range'><button data-v='all'>All time</button><button data-v='year'>This year only</button></div>
+<label>Music while you watch</label><div class='seg' data-k='music'><button data-v='on'>On</button><button data-v='off'>Off</button></div>
+<label>Background effects</label><div class='seg' data-k='fx'><button data-v='varied'>Varied</button><button data-v='classic'>Classic</button></div>
+<p class='fine'>This year only uses each track last played date, because Navidrome keeps lifetime play counts rather than a full history.</p>
+<div class='h-btns'><button class='ghost' id='back2'>Back</button><button class='pri' id='go2'>Build my Wrapped</button></div>
+</section>
+<section id='p3'>
+<div id='prog'><ul id='sl'><li><i></i>Connecting to your server</li><li><i></i>Reading your library</li><li><i></i>Crunching your stats</li><li><i></i>Getting ready</li></ul><div id='pb'><i></i></div><p class='fine' id='ptxt'></p></div>
+<div id='ready' style='display:none'><h2 class='rdy'>Your Wrapped is ready</h2><div class='tiles'><div><b id='t1'>0</b><small>PLAYED TRACKS</small></div><div><b id='t2'>0</b><small>ARTISTS</small></div><div><b id='t3'>0</b><small>HOURS</small></div></div><div class='h-btns'><button class='pri' id='playbtn'>Play my Wrapped</button></div></div>
+<p class='err' id='perr'></p><div class='h-btns'><button class='ghost' id='pback' style='display:none'>Back</button></div>
+</section>
+<p class='fine'>Your password only goes to your own Navidrome server. Nothing is uploaded anywhere else.</p>
+</div></div>
 <script>
 const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
-let cfg,S=[],cur=-1,elapsed=0,paused=false,muted=false,ID={},D={},curSong=null,rec=false,cancelled=false,lastVid=null;const DUR=9000,VD=7000,VW=1080,VH=1920;
-const saved=JSON.parse(localStorage.getItem('nd')||'{}');$('#u').value=saved.url||'';$('#n').value=saved.user||'';
+let cfg={url:'',user:'',pass:''},S=[],cur=-1,elapsed=0,paused=false,muted=false,ID={},D={},curSong=null,rec=false,cancelled=false,lastVid=null,demo=false,pending=null,homeOn=true;const DUR=9000,VD=7000,VW=1080,VH=1920;
 const hex=s=>[...new TextEncoder().encode(s)].map(b=>b.toString(16).padStart(2,'0')).join('');
 const qs=(o={})=>new URLSearchParams({u:cfg.user,p:'enc:'+hex(cfg.pass),v:'1.16.1',c:'wrapped',f:'json',...o});
 const base=()=>cfg.url.replace(/[/]+$/,'')+'/rest/';
@@ -100,11 +157,11 @@ dots.forEach(d=>{const y=(((d.y-t*(.00002+d.z*.00004))%1)+1)%1;c.fillStyle=`rgba
 c.globalCompositeOperation='source-over';c.globalAlpha=1}
 const cv=$('#bg'),cx=cv.getContext('2d');let W,H;function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight}rs();addEventListener('resize',rs);
 function draw(t){if(!rec)frame(cx,W,H,t,L);requestAnimationFrame(draw)}requestAnimationFrame(draw);
-function toggleFx(){L.mode=L.mode==='classic'?'varied':'classic';localStorage.setItem('fxmode',L.mode);fxLabel()}
-function fxLabel(){$('#fxb').textContent='FX: '+(L.mode==='classic'?'Classic':'Varied');$('#fxn').textContent=L.mode==='classic'?'classic effects':(cur>=0&&S[cur]?S[cur].fx.name:'')}fxLabel();
+function toggleFx(){L.mode=L.mode==='classic'?'varied':'classic';OPT.fx=L.mode;localStorage.setItem('fxmode',L.mode);saveOpt();fxLabel()}
+function fxLabel(){$('#fxb').textContent='FX: '+(L.mode==='classic'?'Classic':'Varied');$('#fxn').textContent=L.mode==='classic'||cur<0?(L.mode==='classic'&&cur>=0?'classic effects':''):(S[cur]?S[cur].fx.name:'')}
 const LP={a:[new Audio(),new Audio()],i:0};
 function fade(a,to,stop){clearInterval(a._f);a._f=setInterval(()=>{const d=to-a.volume;if(Math.abs(d)<.05){a.volume=to;clearInterval(a._f);if(stop)a.pause()}else a.volume=Math.max(0,Math.min(1,a.volume+Math.sign(d)*.05))},60)}
-function play(s){if(!s||rec)return;if(curSong&&curSong.id===s.id&&!muted)return;curSong=s;chip(s);if(muted)return;const old=LP.a[LP.i];LP.i=1-LP.i;const a=LP.a[LP.i];a.src=stream(s.id);a.volume=0;a.onloadedmetadata=()=>{if(s.duration>60)a.currentTime=s.duration*.3};a.play().catch(()=>{});fade(a,.9);fade(old,0,true)}
+function play(s){if(!s||rec)return;if(curSong&&curSong.id===s.id&&!muted)return;curSong=s;chip(s);if(muted||demo)return;const old=LP.a[LP.i];LP.i=1-LP.i;const a=LP.a[LP.i];a.src=stream(s.id);a.volume=0;a.onloadedmetadata=()=>{if(s.duration>60)a.currentTime=s.duration*.3};a.play().catch(()=>{});fade(a,.9);fade(old,0,true)}
 function chip(s){$('#chip').style.display='flex';$('#chipimg').src=s.coverArt?art(s.coverArt,80):'';$('#chiptxt').textContent=s.title+' - '+s.artist}
 function mute(){muted=!muted;$('#mute').textContent=muted?'Sound off':'Sound on';if(muted)LP.a.forEach(a=>fade(a,0,true));else{const s=curSong;curSong=null;play(s)}}
 const img=(s,sz)=>s&&s.coverArt?`<img class='art' src='${esc(art(s.coverArt,sz||120))}'>`:`<div class='art'></div>`;
@@ -114,11 +171,6 @@ const HT={h1:it=>`<h1>${esc(it.t)}</h1>`,h2:it=>it.vo?'':`<h2>${esc(it.t)}</h2>`
 cards:()=>`<div id='cw'><div id='cards'>${[0,1,2,3,4].map(()=>`<canvas class='sc' width='1080' height='1920'></canvas>`).join('')}</div><div id='cd'><i class='on'></i><i></i><i></i><i></i><i></i></div></div>`,
 btns:()=>`<div><button onclick='cs(-1)'>&lsaquo;</button><button onclick='dl()'>Download card</button><button onclick='cs(1)'>&rsaquo;</button><button onclick='makeVideo()'>Make video</button><button onclick='show(0)'>Replay</button></div>`};
 function tally(a,k){const m={};a.forEach(s=>{const x=k(s);if(x)m[x]=(m[x]||0)+s.playCount});return Object.entries(m).sort((p,q)=>q[1]-p[1])}
-async function start(){cfg={url:$('#u').value.trim(),user:$('#n').value.trim(),pass:$('#p').value};localStorage.setItem('nd',JSON.stringify({url:cfg.url,user:cfg.user}));$('#msg').textContent='Connecting...';
-try{await api('ping');let songs=[],off=0;const q=String.fromCharCode(34).repeat(2);
-while(true){const j=await api('search3',{query:q,songCount:500,songOffset:off,artistCount:0,albumCount:0});const s=(j.searchResult3&&j.searchResult3.song)||[];songs.push(...s);off+=500;$('#msg').textContent='Loaded '+songs.length+' tracks...';if(s.length<500)break}
-const yr=new Date().getFullYear(),yo=$('#y').checked;songs=songs.filter(s=>s.playCount>0&&(!yo||(s.played&&new Date(s.played).getFullYear()===yr)));
-if(!songs.length)throw new Error('No played tracks found');build(songs,yr);$('#login').style.display='none';$('#mute').style.display='block';$('#ctl').style.display='block'}catch(e){$('#msg').textContent='Error: '+e.message}}
 function build(songs,yr){ID={};songs.forEach(s=>ID[s.id]=s);
 const plays=songs.reduce((a,s)=>a+s.playCount,0),mins=Math.round(songs.reduce((a,s)=>a+s.playCount*(s.duration||0),0)/60);
 const ts=[...songs].sort((a,b)=>b.playCount-a.playCount),T=ts.slice(0,5),best=f=>ts.find(f)||ts[0];
@@ -145,11 +197,11 @@ $('#cards').addEventListener('scroll',()=>{const k=cardIdx();document.querySelec
 drawCards();loadCardImgs();show(0)}
 function show(i){cur=i;elapsed=0;const sl=document.querySelectorAll('.slide'),bs=document.querySelectorAll('#bars i');sl.forEach((e,k)=>e.classList.toggle('on',k===i));bs.forEach((b,k)=>b.style.width=k<i?'100%':'0');L.tgt=S[i].p.map(hx);setFx(L,S[i].fx);fxLabel();play(S[i].s);
 sl[i].querySelectorAll('[data-n]').forEach(e=>{const n=+e.dataset.n,t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1600);e.textContent=Math.round(n*(1-Math.pow(1-k,3))).toLocaleString();if(k<1)requestAnimationFrame(f)})(t0)})}
-function go(d){const n=cur+d;if(n<0)return show(0);if(n>=S.length)return;show(n)}
+function go(d){if(cur<0||!S.length)return;const n=cur+d;if(n<0)return show(0);if(n>=S.length)return;show(n)}
 let last=0;function tick(t){const dt=Math.min(t-last,100);last=t;if(cur>=0&&!rec){if(!paused&&cur<S.length-1){elapsed+=dt;if(elapsed>=DUR)go(1)}const b=document.querySelectorAll('#bars i')[cur];if(b)b.style.width=(cur===S.length-1?100:elapsed/DUR*100)+'%'}requestAnimationFrame(tick)}requestAnimationFrame(tick);
 let hold,held=false;const st=$('#stage');st.addEventListener('pointerdown',()=>{held=false;hold=setTimeout(()=>{paused=true;held=true},250)});addEventListener('pointerup',()=>{clearTimeout(hold);paused=false});
 st.addEventListener('click',e=>{if(held){held=false;return}if(e.target.closest('button,#cw'))return;const r=e.target.closest('.row');if(r){play(ID[r.dataset.id]);return}go(e.clientX<innerWidth*.35?-1:1)});
-addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key===' ')paused=!paused});
+addEventListener('keydown',e=>{if(homeOn||cur<0||!S.length)return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);if(e.key===' ')paused=!paused});
 (function(){let d=null;document.addEventListener('mousedown',ev=>{const c=ev.target.closest('#cards');if(c)d={x:ev.clientX,s:c.scrollLeft,c}});addEventListener('mousemove',ev=>{if(d){d.c.style.scrollSnapType='none';d.c.scrollLeft=d.s-(ev.clientX-d.x)}});addEventListener('mouseup',()=>{if(d){d.c.style.scrollSnapType='';d=null}})})();
 const IC={};function imgFor(u){if(!IC[u])IC[u]=new Promise(r=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>r(i);i.onerror=()=>r(null);i.src=u});return IC[u]}
 const IM={};
@@ -174,7 +226,7 @@ function loadLib(us){return new Promise((res,rej)=>{if(window.Mp4Muxer)return re
 async function decodeSong(song){const r=await fetch(base()+'stream?'+qs({id:song.id,format:'mp3',maxBitRate:192}));if(!r.ok)throw new Error('stream '+r.status);const ab=await r.arrayBuffer();return await new OfflineAudioContext(2,1,48000).decodeAudioData(ab)}
 async function mixAudio(vm){const SR=48000,tot=S.length*VD/1000+.5,off=new OfflineAudioContext(2,Math.ceil(tot*SR),SR),bufs={},segs=[];
 S.forEach((sl,i)=>{const l=segs[segs.length-1];if(l&&l.song.id===sl.s.id)l.n++;else segs.push({song:sl.s,start:i*VD/1000,n:1})});
-for(const g of segs){if(!(g.song.id in bufs)){vm.textContent='Fetching audio: '+g.song.title;try{bufs[g.song.id]=await decodeSong(g.song)}catch(e){bufs[g.song.id]=null}}}
+for(const g of segs){if(!(g.song.id in bufs)){vm.textContent='Fetching audio: '+g.song.title;try{bufs[g.song.id]=demo?null:await decodeSong(g.song)}catch(e){bufs[g.song.id]=null}}}
 let ok=0;segs.forEach((g,gi)=>{const b=bufs[g.song.id];if(!b)return;const last=gi===segs.length-1,dur=g.n*VD/1000+(last?0:.5),o0=Math.max(0,Math.min(b.duration*.3,b.duration-dur-.1)),src=off.createBufferSource(),gn=off.createGain(),end=g.start+dur,fo=last?1.2:.5;src.buffer=b;src.connect(gn);gn.connect(off.destination);gn.gain.setValueAtTime(0,g.start);gn.gain.linearRampToValueAtTime(.9,g.start+.5);gn.gain.setValueAtTime(.9,Math.max(g.start+.5,end-fo));gn.gain.linearRampToValueAtTime(0,end);src.start(g.start,o0,dur);ok++});
 vm.textContent='Mixing audio...';return ok?await off.startRendering():null}
 async function makeVideo(){if(rec||!S.length)return;if(!window.VideoEncoder||!window.OfflineAudioContext){$('#vo').style.display='flex';$('#vmsg').textContent='This browser has no WebCodecs support. Use current Chrome, Edge or Safari.';return}
@@ -203,7 +255,7 @@ if(err)throw err;if(cancelled){try{ve.close()}catch(e){}return}
 vm.textContent='Finishing MP4...';await ve.flush();ve.close();muxer.finalize();
 const blob=new Blob([target.buffer],{type:'video/mp4'});lastVid={url:URL.createObjectURL(blob)};vm.textContent='Done - '+(blob.size/1048576).toFixed(1)+' MB, 1080x1920 H.264'+(ac?' + audio':' (no audio)');$('#vsave').style.display='inline-block';saveVid()}
 catch(e){vm.textContent='Video export failed: '+(e&&e.message?e.message:e)}
-finally{rec=false;show(cur<0?0:cur)}}
+finally{rec=false;if(!homeOn&&cur>=0)show(cur)}}
 const CP=[['#7928ca','#ff0080'],['#f7971e','#d4145a'],['#0072ff','#00c6ff'],['#11998e','#38ef7d'],['#ff6a00','#ee0979']];
 const cim=(s,z)=>s&&s.coverArt?IM[art(s.coverArt,z)]||null:null;
 const txt=(c,t,x,y,f,fill,al,a)=>{c.font=f;c.fillStyle=fill;c.textAlign=al||'left';c.textBaseline='top';c.globalAlpha=a==null?1:a;c.fillText(t,x,y);c.globalAlpha=1};
@@ -249,4 +301,49 @@ async function loadCardImgs(){const u=new Set();D.T.forEach((s,i)=>s.coverArt&&u
 function cardIdx(){const e=$('#cards'),c=e.querySelector('.sc'),w=(c?c.clientWidth:0)+16;return w>16?Math.max(0,Math.min(4,Math.round(e.scrollLeft/w))):0}
 function cs(d){const e=$('#cards'),c=e.querySelector('.sc');e.scrollBy({left:d*(c.clientWidth+16),behavior:'smooth'})}
 function dl(){const i=cardIdx(),c=document.querySelectorAll('.sc')[i];c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-wrapped-card-'+(i+1)+'.png';a.click()})}
+const OPT=Object.assign({range:'all',music:'on',fx:localStorage.getItem('fxmode')||'varied'},JSON.parse(localStorage.getItem('nd2')||'{}'));
+const saveOpt=()=>localStorage.setItem('nd2',JSON.stringify(OPT)),sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const PALS=[['#ff0080','#7928ca','#00c6ff'],['#f7971e','#d4145a','#ff0080'],['#11998e','#38ef7d','#0072ff'],['#8e2de2','#4a00e0','#ff0080'],['#ee0979','#ff6a00','#f7971e'],['#00c6ff','#0072ff','#7928ca']];
+let ht=null;function homeLoop(on){clearInterval(ht);if(on){const f=()=>{L.tgt=PALS[Math.floor(Math.random()*PALS.length)].map(hx);setFx(L,LIB[Math.floor(Math.random()*LIB.length)])};f();ht=setInterval(f,7000)}}
+function pane(n){[1,2,3].forEach(i=>$('#p'+i).style.display=i===n?'block':'none');document.querySelectorAll('#stp b').forEach((b,i)=>b.classList.toggle('on',i<n))}
+function syncSeg(){document.querySelectorAll('.seg').forEach(g=>g.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===OPT[g.dataset.k])))}
+const helpHtml=()=>`<p>Browsers only let this page read your server when it is served over HTTPS and allows this site as an origin.</p><p><b>1. HTTPS.</b> Put Navidrome behind a reverse proxy with a real certificate, such as Caddy, Nginx Proxy Manager or Tailscale HTTPS.</p><p><b>2. CORS.</b> Add this header in the proxy for this site (${esc(location.origin)}):</p><pre>Caddy:
+  header Access-Control-Allow-Origin ${esc(location.origin)}
+
+Nginx:
+  add_header Access-Control-Allow-Origin ${esc(location.origin)} always;</pre><p>Then enter the full address, for example https://music.example.com, with nothing after it.</p>`;
+function readCfg(){cfg={url:$('#u').value.trim(),user:$('#n').value.trim(),pass:$('#p').value}}
+async function diag(){const out=[];let url;try{url=new URL(cfg.url)}catch(e){return{ok:false,out:[['bad','That does not look like a full address. Start with https:// or http://']]}}
+const local=['localhost','127.0.0.1'].includes(url.hostname);
+if(location.protocol==='https:'&&url.protocol==='http:'&&!local)return{ok:false,help:true,out:[['bad','This page is served over HTTPS, so browsers block plain http servers. Put Navidrome behind HTTPS (see Connection help).']]};
+out.push(['ok',url.protocol==='https:'?'Secure connection (HTTPS)':'Local connection']);
+try{await api('ping');out.push(['ok','Server reachable and cross-origin access allowed']);out.push(['ok','Logged in as '+cfg.user])}
+catch(e){let m=e.message||'Login failed',help=false;if(e instanceof TypeError){m='Could not reach the server. It may be offline, unreachable from this device, or blocking cross-origin requests (CORS).';help=true}else if(e.name==='SyntaxError'){m='The server answered, but not with Navidrome data. Check the address and remove any path such as /app.';help=true}out.push(['bad',m]);return{ok:false,out,help}}
+return{ok:true,out}}
+async function connect(){demo=false;readCfg();const b=$('#go1');b.disabled=true;b.textContent='Checking...';$('#diag').innerHTML='';const r=await diag();$('#diag').innerHTML=r.out.map(o=>`<div class='${o[0]}'>${esc(o[1])}</div>`).join('');if(r.help)$('#help').open=true;b.disabled=false;b.textContent=r.ok?'Continue':'Try again';
+if(r.ok){localStorage.setItem('nd',JSON.stringify({url:cfg.url,user:cfg.user,rm:$('#rm').checked}));if($('#rm').checked)localStorage.setItem('ndp',hex(cfg.pass));else localStorage.removeItem('ndp');await sleep(600);pane(2)}}
+function demoSongs(){const r=mulb(42),A=['Neon Harbor','Velvet Static','Paper Satellites','Glass Orchard','Midnight Cartographers','The Quiet Engines','Solar Lanterns','Cobalt Parade'],G=['Synthwave','Indie Rock','Electronic','Dream Pop','Alt Rock','Ambient'],W1=['Echoes','Neon','Paper','Hollow','Golden','Static','Velvet','Lunar','Wild','Silver'],W2=['Skyline','Heart','Signal','Garden','Motion','Static','Tides','Parade','Machine','Lights'],out=[];let id=1;
+A.forEach((a,ai)=>{const na=2+Math.floor(r()*2);for(let al=0;al<na;al++){const alb=W1[Math.floor(r()*10)]+' '+W2[Math.floor(r()*10)],nt=6+Math.floor(r()*5);for(let t=0;t<nt;t++)out.push({id:'d'+id++,title:W1[Math.floor(r()*10)]+' '+W2[Math.floor(r()*10)],artist:a,album:alb,genre:G[(ai+al)%G.length],year:1985+Math.floor(r()*40),duration:150+Math.floor(r()*150),playCount:Math.floor(Math.pow(r(),3)*90)})}});return out.filter(s=>s.playCount>0)}
+function setSteps(k){document.querySelectorAll('#sl li').forEach((li,i)=>{li.className=i<k?'done':i===k?'act':''})}
+async function buildIt(){pane(3);$('#ready').style.display='none';$('#prog').style.display='block';$('#perr').textContent='';$('#pback').style.display='none';setSteps(0);$('#ptxt').textContent='';const pb=$('#pb i');pb.style.width='3%';
+try{let songs;if(demo){await sleep(300);setSteps(1);songs=demoSongs();pb.style.width='60%';await sleep(500)}else{await api('ping');setSteps(1);let total=0;try{const s=await api('getScanStatus');total=(s.scanStatus&&s.scanStatus.count)||0}catch(e){}
+songs=[];let off=0;const q=String.fromCharCode(34).repeat(2);while(true){const j=await api('search3',{query:q,songCount:500,songOffset:off,artistCount:0,albumCount:0});const s=(j.searchResult3&&j.searchResult3.song)||[];songs.push(...s);off+=500;$('#ptxt').textContent=songs.length.toLocaleString()+' tracks read';pb.style.width=Math.min(90,total?songs.length/total*90:Math.min(80,songs.length/150))+'%';if(s.length<500)break}}
+setSteps(2);const yr=new Date().getFullYear();songs=songs.filter(s=>s.playCount>0&&(OPT.range!=='year'||(s.played&&new Date(s.played).getFullYear()===yr)));
+if(!songs.length)throw new Error(OPT.range==='year'?'No tracks were played this year. Go back and choose All time.':'No played tracks found. Play some music in Navidrome first.');
+pb.style.width='100%';await sleep(300);setSteps(4);const hrs=Math.round(songs.reduce((a,s)=>a+s.playCount*(s.duration||0),0)/3600);pending={songs,yr};
+$('#t1').textContent=songs.length.toLocaleString();$('#t2').textContent=new Set(songs.map(s=>s.artist)).size.toLocaleString();$('#t3').textContent=hrs.toLocaleString();$('#prog').style.display='none';$('#ready').style.display='block'}
+catch(e){$('#perr').textContent=(e&&e.message)||'Something went wrong';$('#pback').style.display='block'}}
+function playNow(){if(!pending)return;$('#home').style.display='none';homeOn=false;homeLoop(false);muted=OPT.music==='off';$('#mute').textContent=muted?'Sound off':'Sound on';L.mode=OPT.fx;fxLabel();build(pending.songs,pending.yr);$('#mute').style.display='block';$('#ctl').style.display='block'}
+function goHome(){if(rec)return;LP.a.forEach(a=>{clearInterval(a._f);a.pause()});curSong=null;cur=-1;S=[];pending=null;$('#stage').innerHTML='';$('#bars').innerHTML='';['#chip','#mute','#ctl'].forEach(s=>$(s).style.display='none');$('#fxn').textContent='';$('#vo').style.display='none';homeOn=true;$('#home').style.display='flex';pane(1);homeLoop(true)}
+function init(){const sv=JSON.parse(localStorage.getItem('nd')||'{}');$('#u').value=sv.url||'';$('#n').value=sv.user||'';if(sv.rm){$('#rm').checked=true;try{const h=localStorage.getItem('ndp')||'';if(h)$('#p').value=new TextDecoder().decode(Uint8Array.from(h.match(/../g).map(x=>parseInt(x,16))))}catch(e){}}
+L.mode=OPT.fx;fxLabel();syncSeg();$('#helpbody').innerHTML=helpHtml();
+document.querySelectorAll('.seg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;OPT[g.dataset.k]=b.dataset.v;if(g.dataset.k==='fx'){L.mode=b.dataset.v;localStorage.setItem('fxmode',L.mode);fxLabel()}saveOpt();syncSeg()}));
+$('#go1').onclick=()=>{if($('#go1').textContent==='Continue'&&!$('#diag').querySelector('.bad')){pane(2);return}connect()};
+$('#demo').onclick=()=>{demo=true;cfg={url:'',user:'demo',pass:''};pane(2)};
+$('#back2').onclick=()=>{demo=false;pane(1)};$('#go2').onclick=buildIt;$('#pback').onclick=()=>pane(2);$('#playbtn').onclick=playNow;
+$('#pwb').onclick=()=>{const p=$('#p');p.type=p.type==='password'?'text':'password';$('#pwb').textContent=p.type==='password'?'Show':'Hide'};
+['#u','#n','#p'].forEach(s=>$(s).addEventListener('input',()=>{$('#go1').textContent='Connect';$('#diag').innerHTML=''}));
+$('#home').addEventListener('keydown',e=>{if(e.key!=='Enter')return;const v=n=>$('#p'+n).style.display==='block';if(v(1))$('#go1').click();else if(v(2))$('#go2').click();else if(v(3)&&$('#ready').style.display==='block')$('#playbtn').click()});
+pane(1);homeLoop(true)}
+init();
 </script></body></html>
