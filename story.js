@@ -35,8 +35,29 @@ function countdown(list,D){
  const reveals=D.T.slice(1,5).map((s,j)=>({m:'h',p:['#ff0080','#7928ca','#00c6ff'],s,dur:4500,motif:'tunnel',items:[{k:'h2',t:'Your top songs'},{k:'rank',n:j+2,s}]})).reverse();
  list.splice(one,0,...reveals)}
 
+// Guess first: three artist choices before the top artist reveal.
+HT.guess=it=>`<div class="guess">${it.opts.map(n=>`<button type="button" data-g="${esc(n)}">${esc(n)}</button>`).join('')}</div><p class="guess-msg" aria-live="polite"></p>`;
+css.textContent+=`.guess{display:flex;flex-direction:column;gap:10px;width:min(86vw,420px);margin:0 auto}
+.guess button{margin:0;width:100%;padding:.95em 1.2em;font:inherit;font-size:1.05rem;font-weight:800;border-radius:16px;background:#ffffffeb;color:#111;transition:transform .2s,background .25s,opacity .25s}
+.guess button:hover{transform:translateY(-2px)}.guess.done button{pointer-events:none}.guess.done button:not(.ok){opacity:.35}
+.guess button.ok{background:var(--wr3,#3dffb5);color:#111;transform:scale(1.04)}.guess button.no{background:#ff4d6d;color:#fff;opacity:.85!important}
+.guess-msg{min-height:1.4em;font-weight:700;font-size:1.1rem;margin:4px 0 0}`;
+document.addEventListener('click',e=>{const b=e.target.closest('.guess button');if(!b)return;const box=b.parentElement,sl=S[cur],it=sl&&sl.items.find(i=>i.k==='guess');if(!it||box.classList.contains('done'))return;
+ box.classList.add('done');const right=b.dataset.g===it.ans;box.querySelectorAll('button').forEach(x=>{if(x.dataset.g===it.ans)x.classList.add('ok')});if(!right)b.classList.add('no');
+ box.nextElementSibling.textContent=right?'Nailed it. You know yourself.':'Close. Let’s see who it really was.';hap(right?[10,40,10]:20);
+ const at0=cur;setTimeout(()=>{if(cur===at0)go(1)},1700)});
+function drawGuess(c,sl,p){const it=sl.items.find(i=>i.k==='guess'),a=ez(p/700),rev=p>3600,P=OPT.style==='wrapped'&&window.wrappedLook?wrappedLook().c:['#fff','#fff','#3dffb5'];
+ c.save();c.fillStyle='rgba(0,0,10,.24)';c.fillRect(0,0,VW,VH);c.textAlign='center';c.textBaseline='top';c.globalAlpha=a;
+ c.fillStyle=OPT.style==='wrapped'?P[0]:'#fff';c.font='800 40px system-ui';c.letterSpacing='6px';c.fillText('QUICK QUESTION',VW/2,560);c.letterSpacing='0px';
+ c.fillStyle='#fff';c.font='900 92px system-ui';wrap(c,'Who was your top artist?',900).forEach((l,j)=>c.fillText(l,VW/2,640+j*104));
+ it.opts.forEach((n,j)=>{const y=930+j*170,b=ez((p-300-j*150)/600),ok=n===it.ans;c.globalAlpha=b*(rev&&!ok?.35:1);c.fillStyle=rev&&ok?P[2]:'rgba(255,255,255,.92)';rr(c,150,y,780,140,36);c.fill();c.fillStyle='#111';c.font='800 50px system-ui';c.textBaseline='middle';c.fillText(fit(c,n,700),VW/2,y+70);c.textBaseline='top'});
+ c.restore()}
+const prevRender2=renderSlide;renderSlide=function(c,sl,p){if(sl.items.some(i=>i.k==='guess'))return drawGuess(c,sl,p);return prevRender2(c,sl,p)};
+function guessSlide(list,D){const top=at(list,'Your top artist');if(top<0||D.ar.length<3)return;const ans=D.ar[0][0],others=D.ar.slice(1).map(a=>a[0]).sort(()=>Math.random()-.5).slice(0,2),opts=[ans,...others].sort(()=>Math.random()-.5);
+ list.splice(top,0,{m:'h',p:['#f7971e','#d4145a','#ff0080'],s:D.T[1]||D.T[0],dur:15000,vdur:6000,motif:'spotlight',items:[{k:'h2',t:'Quick question'},{k:'h1',t:'Who was your top artist?'},{k:'guess',opts,ans}]})}
+
 const prevExtra=extraSlides;
-extraSlides=function(list,D,songs,yr){prevExtra(list,D,songs,yr);if(OPT.legacyStory)return;try{countdown(list,D)}catch(e){console.warn('story',e)}};
+extraSlides=function(list,D,songs,yr){prevExtra(list,D,songs,yr);if(OPT.legacyStory)return;try{countdown(list,D);guessSlide(list,D)}catch(e){console.warn('story',e)}};
 
 // Share the visible card through the phone's share sheet, or download it where sharing files is unavailable.
 async function shareCard(){const i=cardIdx(),cv=document.querySelectorAll('.sc')[i];if(!cv)return;

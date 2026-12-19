@@ -90,7 +90,7 @@ body.wr .storyBody h1{font-weight:900;letter-spacing:-.045em}
 body.wr .storyBody>h2:first-child{text-transform:uppercase;letter-spacing:.16em;font-size:clamp(.8rem,2.6vw,1.05rem);font-weight:800;color:var(--wr1);opacity:1}
 body.wr .storyBody .big{color:var(--wr2)}
 `;document.head.appendChild(css);
-function applyLook(){const on=OPT.style==='wrapped',P=look(yearOf());document.body.classList.toggle('wr',on);document.body.style.setProperty('--wr1',P.c[0]);document.body.style.setProperty('--wr2',P.c[1])}
+function applyLook(){const on=OPT.style==='wrapped',P=look(yearOf());document.body.classList.toggle('wr',on);document.body.style.setProperty('--wr1',P.c[0]);document.body.style.setProperty('--wr2',P.c[1]);document.body.style.setProperty('--wr3',P.c[2])}
 // Poster adds its own interstitial slides for any non-classic style. Keep the Wrapped story lean.
 const prevEx=extraSlides;extraSlides=function(a,b,c,d){const s=OPT.style;if(s==='wrapped')OPT.style='classic';try{prevEx(a,b,c,d)}finally{OPT.style=s}};
 const prevShow=show;show=function(i){applyLook();return prevShow(i)};

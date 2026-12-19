@@ -16,7 +16,7 @@ const target=new Mp4Muxer.ArrayBufferTarget(),muxer=new Mp4Muxer.Muxer({target,v
 
 const ve=new VideoEncoder({output:(ch,mt)=>muxer.addVideoChunk(ch,mt),error:e=>{err=e}});ve.configure(vcfg);
 const fc=document.createElement('canvas');fc.width=W2;fc.height=H2;const vx=fc.getContext('2d'),V=mkSt(L.mode,S[0].fx);V.lr=.06;V.pal=(S[0].pa||S[0].p).map(hx);V.tgt=(S[0].pa||S[0].p).map(hx);
-const VDs=S.map(s=>s.dur?Math.round(s.dur*VD/DUR):VD),ST=[];let acc=0;VDs.forEach(d=>{ST.push(acc);acc+=d});const fps=30,N=Math.ceil(acc/1000*fps),t00=performance.now();let si=-1;
+const VDs=S.map(s=>s.vdur||(s.dur?Math.round(s.dur*VD/DUR):VD)),ST=[];let acc=0;VDs.forEach(d=>{ST.push(acc);acc+=d});const fps=30,N=Math.ceil(acc/1000*fps),t00=performance.now();let si=-1;
 for(let f=0;f<N;f++){if(cancelled||err)break;const t=f*1000/fps;let i=0;while(i<S.length-1&&t>=ST[i+1])i++;
 if(i!==si){si=i;V.tgt=(S[i].pa||S[i].p).map(hx);setFx(V,S[i].fx,t)}
 vx.setTransform(sc,0,0,sc,0,0);frame(vx,VW,VH,t,V);const sl=S[i];renderSlide(vx,sl,t-ST[i]);
