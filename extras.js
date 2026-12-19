@@ -93,6 +93,17 @@ function biggestClimber(raw,base,yr){
  }
  return best
 }
+experiment('gems','Hidden gems (2–5 plays)');
+function hiddenGems(sorted){
+ const seen=new Set(),rows=[];
+ for(const s of sorted.slice(5)){
+  if(s.playCount<2||s.playCount>5||seen.has(s.artist))continue;
+  seen.add(s.artist);
+  rows.push({s,t:s.title,sub:s.artist+' · '+s.playCount+' plays'});
+  if(rows.length===4)break
+ }
+ return rows
+}
 const beforeExtras=extraSlides;
 extraSlides=function(slides,data,songs,yr){
  beforeExtras(slides,data,songs,yr);
@@ -100,6 +111,10 @@ extraSlides=function(slides,data,songs,yr){
   const win=biggestClimber(SNAP.raw,SNAP.base,yr);
   if(win)bonusSlide('Biggest climber',{k:'h2',t:win.song.title+' · '+win.song.artist},
    'Lifetime rank: #'+win.from+' to #'+win.to+' since '+(yr-1),win.song)
+ }
+ if(OPT.gems){
+  const rows=hiddenGems(data.ts);
+  if(rows.length)bonusSlide('Hidden gems',{k:'rows',a:rows},'Just 2–5 plays each. Worth another spin?',rows[0].s)
  }
  const covers=pending?.covers||[];
  if(OPT.mosaic&&covers.length>=4){
