@@ -64,6 +64,27 @@ function pace(list,D){['Top Albums','Your sound lives in the'].forEach(t=>{const
  const idx=list.map((s,i)=>BONUS(s)?i:-1).filter(i=>i>=0);if(idx.length<=3)return;
  const r=mulb(D.yr*977),keep=new Set(idx.map(i=>[r(),i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]));
  for(let k=idx.length-1;k>=0;k--)if(!keep.has(idx[k]))list.splice(idx[k],1)}
+
+// Twelve listener types instead of six. Every signal comes from Navidrome play counts and tags.
+const baseClub=clubOf;
+clubOf=function(songs,D,yr){const r=baseClub(songs,D,yr);if(OPT.legacyStory)return r;try{
+ const plays=D.plays||1,L=[r.club],w=s=>s.playCount,sum=f=>songs.reduce((n,s)=>n+f(s),0);
+ const alb={};songs.forEach(s=>{if(!s.album)return;const k=s.albumId||s.album;(alb[k]=alb[k]||[]).push(w(s))});
+ // Album listeners play every track about the same amount; hit pickers have one track far ahead of the rest.
+ let ev=0,ep=0;Object.values(alb).filter(a=>a.length>=6).forEach(a=>{a.sort((x,y)=>x-y);const p=a.reduce((x,y)=>x+y,0);ev+=p*a[Math.floor(a.length/2)]/a[a.length-1];ep+=p});
+ const albumPlays=ep?ev/ep*(ep/plays):0;
+ const timed=songs.filter(s=>s.duration),tp=timed.reduce((n,s)=>n+w(s),0)||1,avg=timed.reduce((n,s)=>n+w(s)*s.duration,0)/tp;
+ const ys=songs.filter(s=>s.year>1900).flatMap(s=>Array(Math.min(w(s),50)).fill(s.year)).sort((a,b)=>a-b),iqr=ys.length>8?ys[Math.floor(ys.length*.75)]-ys[Math.floor(ys.length*.25)]:0;
+ const gn=(D.ge||[]).filter(g=>g[1]/plays>=.06).length,fanSongs=songs.filter(s=>s.artist===D.ar[0][0]).length;
+ const extra=[['The Album Purists','Front to back, no shuffle required.',albumPlays*1.1],
+  ['The Genre Hoppers','No single sound can hold you for long.',gn/6.5],
+  ['The Marathoners','Long tracks, long sessions, no rush.',timed.length?(avg-300)/200:0],
+  ['The Short Attention Span','Get in, hit the hook, next song.',timed.length?(210-avg)/70:0],
+  ['The Decade Hoppers','Your playlist spans generations.',iqr/24],
+  ['The Superfans','You know the deep cuts of your favorite artist.',fanSongs/35]];
+ const all=[...L,...extra];
+ all.sort((x,y)=>y[2]-x[2]);const win=all[0];
+ return Object.assign({},r,{club:win,scores:all.map(x=>[x[0],+x[2].toFixed(2)])})}catch(e){console.warn('clubs',e);return r}};
 const prevExtra=extraSlides;
 extraSlides=function(list,D,songs,yr){prevExtra(list,D,songs,yr);if(OPT.legacyStory)return;try{pace(list,D);countdown(list,D);guessSlide(list,D)}catch(e){console.warn('story',e)}};
 
