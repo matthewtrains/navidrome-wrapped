@@ -55,9 +55,13 @@ Enter the server address as the full base URL with nothing after it, for example
 
 ### Features
 
+- Classic glow and particles, Poster shapes, or Space scenes. Space has a low-power option that reduces motion, particle counts and live redraws.
+- Top Genres as bubbles, rainbow arcs or a sandwich stack. Choose a design or let the app surprise you.
+- Optional random music on list slides chooses a matching track when you visit a list. Demo mode shows the selection without streaming audio.
+
 - Story slides with animated, cover-art-tinted backgrounds, optional beat-synced visuals and a kinetic number-one title.
 - Top list panel (songs, artists, albums, top 25 or 100) with filter, tap-to-play and a button that saves your top 100 as a playlist on your server.
-- Volume slider, share-card carousel with PNG download, and MP4 export in Full HD or 4K (needs a browser with WebCodecs, such as current Chrome, Edge or Safari).
+- Volume slider, style-matched share-card carousel with PNG download, and silent MP4 export in Full HD or 4K (needs a browser with WebCodecs, such as current Chrome, Edge or Safari).
 - Clubs slide, optional Year as a book slide, and the Time Machine slide.
 
 ## Troubleshooting
