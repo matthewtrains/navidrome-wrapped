@@ -4,10 +4,16 @@ const txt=(c,t,x,y,f,fill,al,a)=>{c.font=f;c.fillStyle=fill;c.textAlign=al||'lef
 const tf=(c,t,f,w)=>{c.font=f;return fit(c,t,w)};
 const shOn=c=>{c.shadowColor='rgba(0,0,0,.5)';c.shadowBlur=60;c.shadowOffsetY=24},shOff=c=>{c.shadowColor='transparent';c.shadowBlur=0;c.shadowOffsetY=0};
 function imgR(c,im,x,y,w,h,r){shOn(c);c.fillStyle='#000';rr(c,x,y,w,h,r);c.fill();shOff(c);c.save();rr(c,x,y,w,h,r);c.clip();if(im)c.drawImage(im,x,y,w,h);else{const g=c.createLinearGradient(x,y,x+w,y+h);g.addColorStop(0,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,.1)');c.fillStyle=g;c.fillRect(x,y,w,h)}c.restore()}
-function cbg(c,pal,im){const g=c.createLinearGradient(0,0,1080,1920);g.addColorStop(0,pal[0]);g.addColorStop(1,pal[1]);c.fillStyle=g;c.fillRect(0,0,1080,1920);
-if(im){const sm=document.createElement('canvas');sm.width=sm.height=24;sm.getContext('2d').drawImage(im,0,0,24,24);c.globalAlpha=.55;c.imageSmoothingEnabled=true;c.drawImage(sm,-300,0,1680,1920);c.globalAlpha=1}
-const v=c.createLinearGradient(0,0,0,1920);v.addColorStop(0,'rgba(0,0,0,.05)');v.addColorStop(1,'rgba(0,0,0,.6)');c.fillStyle=v;c.fillRect(0,0,1080,1920);
-[[.9,.1,500],[.1,.55,420],[.8,.9,520]].forEach(o=>{const r=c.createRadialGradient(o[0]*1080,o[1]*1920,0,o[0]*1080,o[1]*1920,o[2]);r.addColorStop(0,'rgba(255,255,255,.18)');r.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=r;c.fillRect(0,0,1080,1920)})}
+function cbg(c,pal,im){
+ const i=Math.max(0,CP.indexOf(pal)),sl=S[i]||S[0];
+ const state=mkSt(OPT.fx,sl.fx);
+ state.pal=state.tgt=((OPT.art&&im&&palFromImg(im))||sl.pa||sl.p).map(hx);
+ c.save();
+ frame(c,1080,1920,3100+i*600,state);
+ c.restore();
+ c.fillStyle='rgba(4,3,16,.34)';
+ c.fillRect(0,0,1080,1920)
+}
 const foot=c=>txt(c,'NAVIDROME WRAPPED '+D.yr,540,1830,'bold 34px system-ui','#fff','center',.7);
 function card1(c){const T=D.T;cbg(c,CP[0],cim(T[0],600));txt(c,'MY '+D.yr+' IN SONGS',540,110,'bold 48px system-ui','#fff','center',.85);imgR(c,cim(T[0],600),190,200,700,700,40);
 txt(c,tf(c,T[0].title,'bold 74px system-ui',940),540,930,'bold 74px system-ui','#fff','center');txt(c,tf(c,T[0].artist+'  -  '+T[0].playCount+' plays','40px system-ui',940),540,1030,'40px system-ui','#fff','center',.8);
