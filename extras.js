@@ -25,6 +25,9 @@ function demoCover(i){
  }
  return c
 }
+// Demo covers behave like server art: same URL-style lookup everywhere, no network.
+const DEMO_ART={};
+window.demoArt=id=>DEMO_ART[id]||(DEMO_ART[id]=demoCover(+String(id).slice(5)).toDataURL('image/jpeg',.86));
 async function prepareCovers(songs){
  if(!OPT.mosaic&&!OPT.yearPalette)return [];
  const albums=new Map();
@@ -36,7 +39,7 @@ async function prepareCovers(songs){
  }
  const top=[...albums.values()].sort((a,b)=>b.plays-a.plays).slice(0,16);
  const covers=await Promise.all(top.map(async({song},i)=>{
-  const image=demo?demoCover(i):await imgFor(art(song.coverArt,320));
+  const image=await imgFor(art(song.coverArt,320));
   return image?{image,song}:null
  }));
  return covers.filter(Boolean)
@@ -168,7 +171,7 @@ async function artistCanvas(){
  const c=canvas.getContext('2d'),[name,plays]=D.ar[0],song=D.arS[0];
  const tracks=D.ts.filter(s=>s.artist===name),year=D.yr;
  const state=mkSt(OPT.fx,S[0].fx);
- const image=demo?demoCover(6):song.coverArt?await imgFor(art(song.coverArt,800)):null;
+ const image=song.coverArt?await imgFor(art(song.coverArt,800)):null;
  frame(c,1000,1400,3600,state);
  c.fillStyle='#090913db';rr(c,36,36,928,1328,56);c.fill();
  c.strokeStyle='#ffe495';c.lineWidth=6;c.stroke();
