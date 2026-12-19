@@ -27,4 +27,4 @@ const SPEC={rings:[3,12,'c'],waves:[3,8,'c'],grid:[6,20,'h'],eq:[16,64,'h'],warp
 function mulb(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function gen(seed){const r=mulb(seed*7919),ks=Object.keys(SPEC),nl=r()<.45?2:1,used=[],layers=[];for(let i=0;i<nl;i++){let f;do{f=ks[Math.floor(r()*ks.length)]}while(used.includes(f));used.push(f);const sp=SPEC[f];layers.push({f,o:{n:Math.round(sp[0]+r()*(sp[1]-sp[0])),sp:.5+r()*1.5,sz:.7+r()*.8,ph:r(),cm:Math.floor(r()*3),fl:r()<.5,lw:.6+r()*1.4,al:.7+r()*.6,px:.2+r()*.6,py:.2+r()*.6}})}return{id:seed,name:used.join(' + ')+' #'+seed,mood:SPEC[used[0]][2],layers}}
 const LIB=Array.from({length:120},(_,i)=>gen(i+1));
-function runFx(e,c,W,H,t,p,k){e.layers.forEach(l=>{c.save();FAM[l.f](c,W,H,t,p,k*(e.layers.length>1?.8:1),l.o);c.restore()})}
+function runFx(e,c,W,H,t,p,k){if(!e||!e.layers)return;e.layers.forEach(l=>{c.save();FAM[l.f](c,W,H,t,p,k*(e.layers.length>1?.8:1),l.o);c.restore()})}
