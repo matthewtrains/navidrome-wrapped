@@ -43,7 +43,8 @@ const img=(s,sz)=>s&&s.coverArt?`<img class='art' loading='lazy' src='${esc(art(
 const hero=s=>s&&s.coverArt?`<img class='hero' src='${esc(art(s.coverArt,600))}'>`:`<div class='hero'></div>`;
 const row=(s,i,t,sub)=>`<div class='row' data-id='${esc(s.id)}'><span class='rk'>${i+1}</span>${img(s)}<div><b>${esc(t)}</b><small>${esc(sub)}</small></div></div>`;
 const kinH=t=>{let i=0;return String(t).split(' ').map(w=>`<span class='w'>${[...w].map(ch=>`<span style='--i:${i++}'>${esc(ch)}</span>`).join('')}</span>`).join(' ')};
-const HT={h1:it=>it.kin?`<h1 class='kn'>${kinH(it.t)}</h1>`:`<h1>${esc(it.t)}</h1>`,h2:it=>it.vo?'':`<h2>${esc(it.t)}</h2>`,big:it=>it.n!=null?`<div class='big' data-n='${it.n}'>0</div>`:`<div class='big'>${esc(it.t)}</div>`,hero:it=>hero(it.s),rows:it=>`<div>${it.a.map((r,i)=>row(r.s,i,r.t,r.sub)).join('')}</div>`,bars:it=>`<div>${it.a.map(g=>`<div class='gl'>${esc(g.t)} <small>${esc(g.sub)}</small><div class='gb' style='width:${Math.max(8,g.v*100)}%'></div></div>`).join('')}</div>`,
+const meterHeight=i=>40+60*Math.abs(Math.sin(i*1.23+.4));
+const HT={h1:it=>it.kin?`<h1 class='kn'>${kinH(it.t)}</h1>`:`<h1>${esc(it.t)}</h1>`,h2:it=>it.vo?'':`<h2>${esc(it.t)}</h2>`,big:it=>it.n!=null?`<div class='big' data-n='${it.n}'>0</div>`:`<div class='big'>${esc(it.t)}</div>`,hero:it=>hero(it.s),rows:it=>`<div>${it.a.map((r,i)=>row(r.s,i,r.t,r.sub)).join('')}</div>`,bars:it=>`<div class="traits">${it.a.map((g,j)=>`<div class="trait" style="--tone:${AC5[j%5]}"><b>${esc(g.t)}</b><small>${esc(g.sub)}</small><div>${Array.from({length:24},(_,i)=>`<i style="height:${meterHeight(i)}%;opacity:${i<Math.round(g.v*24)?1:.2}"></i>`).join('')}</div></div>`).join('')}</div>`,
 cards:()=>`<div id='cw'><div id='cards'>${[0,1,2,3,4].map(()=>`<canvas class='sc' width='1080' height='1920'></canvas>`).join('')}</div><div id='cd'><i class='on'></i><i></i><i></i><i></i><i></i></div></div>`,
 btns:()=>`<div><button onclick='cs(-1)'>&lsaquo;</button><button onclick='dl()'>Download card</button><button onclick='cs(1)'>&rsaquo;</button><button onclick='makeVideo()'>Make video</button><button onclick='show(0)'>Replay</button></div>`};
 function tally(a,k){const m={};a.forEach(s=>{const x=k(s);if(x)m[x]=(m[x]||0)+s.playCount});return Object.entries(m).sort((p,q)=>q[1]-p[1])}
@@ -98,7 +99,7 @@ const IM={};
 const F={h1:'bold 96px system-ui',h2:'500 46px system-ui'};
 function wrap(c,t,w){const o=[];let l='';String(t).split(' ').forEach(wd=>{const x=l?l+' '+wd:wd;if(c.measureText(x).width>w&&l){o.push(l);l=wd}else l=x});if(l)o.push(l);return o}
 function fit(c,t,w){t=String(t);if(c.measureText(t).width<=w)return t;while(t.length>1&&c.measureText(t+'...').width>w)t=t.slice(0,-1);return t+'...'}
-function layout(c,items){return items.filter(it=>it.k!=='btns'&&it.k!=='cards').map(it=>{let h=0,Ls=[];if(it.k==='h1'){c.font=F.h1;Ls=wrap(c,it.t,940);h=Ls.length*104}else if(it.k==='h2'){c.font=F.h2;Ls=wrap(c,it.t,940);h=Ls.length*60}else if(it.k==='big')h=360;else if(it.k==='hero')h=520;else if(it.k==='rows')h=it.a.length*146-16;else if(it.k==='bars')h=it.a.length*112;return{it,h,Ls}})}
+function layout(c,items){return items.filter(it=>it.k!=='btns'&&it.k!=='cards').map(it=>{let h=0,Ls=[];if(it.k==='h1'){c.font=F.h1;Ls=wrap(c,it.t,940);h=Ls.length*104}else if(it.k==='h2'){c.font=F.h2;Ls=wrap(c,it.t,940);h=Ls.length*60}else if(it.k==='big')h=360;else if(it.k==='hero')h=520;else if(it.k==='rows')h=it.a.length*146-16;else if(it.k==='bars')h=it.a.length*120;return{it,h,Ls}})}
 const ez=x=>1-Math.pow(1-Math.max(0,Math.min(1,x)),3);
 function rr(c,x,y,w,h,r){c.beginPath();c.roundRect(x,y,w,h,r)}
 function renderSlide(c,sl,p){c.fillStyle='rgba(0,0,10,.24)';c.fillRect(0,0,VW,VH);if(!sl._L)sl._L=layout(c,sl.items);const tot=sl._L.reduce((a,o)=>a+o.h+36,-36);let y=(VH-tot)/2;c.textAlign='center';c.textBaseline='top';
@@ -109,7 +110,21 @@ else if(it.k==='h2'){c.font=F.h2;c.globalAlpha=a*.9;o.Ls.forEach((l,j)=>c.fillTe
 else if(it.k==='big'){const tx=it.n!=null?Math.round(it.n*ez(p/1600)).toLocaleString():it.t;c.font='bold 340px system-ui';const w=c.measureText(tx).width,sz=Math.min(340,340*940/w);c.font='bold '+sz+'px system-ui';c.textBaseline='middle';c.fillText(tx,VW/2,y+180)}
 else if(it.k==='hero'){const im=it.s&&it.s.coverArt?IM[art(it.s.coverArt,600*RS)]:null,x=(VW-520)/2;c.save();rr(c,x,y,520,520,28);c.clip();if(im)c.drawImage(im,x,y,520,520);else{c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x,y,520,520)}c.restore()}
 else if(it.k==='rows'){it.a.forEach((r,j)=>{const yy=y+j*146,x=70;c.fillStyle='rgba(255,255,255,.14)';rr(c,x,yy,940,130,24);c.fill();c.textAlign='left';c.fillStyle='rgba(255,255,255,.7)';c.font='bold 54px system-ui';c.fillText(String(j+1),x+30,yy+36);const im=r.s&&r.s.coverArt?IM[art(r.s.coverArt,120*RS)]:null;c.save();rr(c,x+110,yy+15,100,100,14);c.clip();if(im)c.drawImage(im,x+110,yy+15,100,100);else{c.fillStyle='rgba(255,255,255,.2)';c.fillRect(x+110,yy+15,100,100)}c.restore();c.fillStyle='#fff';c.font='bold 40px system-ui';c.fillText(fit(c,r.t,670),x+235,yy+22);c.globalAlpha=a*.75;c.font='30px system-ui';c.fillText(fit(c,r.sub,670),x+235,yy+74);c.globalAlpha=a});c.textAlign='center'}
-else if(it.k==='bars'){it.a.forEach((g,j)=>{const yy=y+j*112,x=70;c.textAlign='left';c.font='bold 44px system-ui';c.fillText(fit(c,g.t+'  -  '+g.sub,940),x,yy);c.fillStyle='#fff';rr(c,x,yy+62,Math.max(30,940*g.v*ez((p-300)/1000)),26,13);c.fill()});c.textAlign='center'}
+else if(it.k==='bars'){
+ it.a.forEach((g,j)=>{
+  const yy=y+j*120;
+  c.fillStyle='#121120db';rr(c,70,yy,940,110,24);c.fill();
+  c.fillStyle='#fff';c.textAlign='left';c.font='bold 40px system-ui';c.fillText(fit(c,g.t,490),98,yy+9);
+  c.textAlign='right';c.font='34px system-ui';c.fillText(fit(c,g.sub,380),980,yy+12);
+  c.fillStyle=AC5[j%5];
+  for(let n=0;n<24;n++){
+   const h=meterHeight(n)*.37;
+   c.globalAlpha=a*(n<Math.round(g.v*24*ez((p-300)/1000))?1:.2);
+   rr(c,100+n*37,yy+78-h/2,27,h,8);c.fill()
+  }
+  c.globalAlpha=a;
+ });c.textAlign='center'
+}
 c.restore();y+=o.h+36})}
 function cardIdx(){const e=$('#cards'),c=e.querySelector('.sc'),w=(c?c.clientWidth:0)+16;return w>16?Math.max(0,Math.min(4,Math.round(e.scrollLeft/w))):0}
 function cs(d){const e=$('#cards'),c=e.querySelector('.sc');e.scrollBy({left:d*(c.clientWidth+16),behavior:'smooth'})}
