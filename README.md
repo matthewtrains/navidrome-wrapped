@@ -6,6 +6,21 @@
 
 A Spotify Wrapped style story built from your own Navidrome library. It is a static site: everything runs in your browser, and your server address, username and password go only to your own Navidrome server.
 
+## Redesign branch
+
+This `redesign` branch reworks the story to feel closer to Spotify Wrapped. It still uses only your Navidrome data, with no extra accounts.
+
+- One Wrapped look per year (six looks that rotate), with a motif matched to each slide. It is the default style; the older styles are still in the menu.
+- Your top songs count down from #5 to #1, one reveal per slide.
+- A "Who was your top artist?" question with three choices comes right before the answer.
+- A summary card leads the share carousel. On phones, Share card opens the share sheet; elsewhere it downloads the PNG.
+- Twelve listener clubs instead of six.
+- Tighter pacing: no album list or decade slide (the decade lives in the club's Era trait), a shorter intro, and three bonus slides per year. Debug options has a checkbox to show them all.
+- New this year and comeback artist slides. These need snapshots from earlier years saved in this browser, so they stay hidden in the demo.
+- Debug options has "Original story layout" to switch back to the old order.
+
+GitHub Pages serves `main`, so run this branch locally (see below) to try it.
+
 ## Deploy on GitHub Pages
 
 1. Fork or copy this repository to your GitHub account (a public repository works on the free plan).
