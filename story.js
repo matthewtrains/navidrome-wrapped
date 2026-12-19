@@ -56,8 +56,16 @@ const prevRender2=renderSlide;renderSlide=function(c,sl,p){if(sl.items.some(i=>i
 function guessSlide(list,D){const top=at(list,'Your top artist');if(top<0||D.ar.length<3)return;const ans=D.ar[0][0],others=D.ar.slice(1).map(a=>a[0]).sort(()=>Math.random()-.5).slice(0,2),opts=[ans,...others].sort(()=>Math.random()-.5);
  list.splice(top,0,{m:'h',p:['#f7971e','#d4145a','#ff0080'],s:D.T[1]||D.T[0],dur:15000,vdur:6000,motif:'spotlight',items:[{k:'h2',t:'Quick question'},{k:'h1',t:'Who was your top artist?'},{k:'guess',opts,ans}]})}
 
+
+// Tighter pacing: fold the album list and decade slide away, cap bonus slides at three per year.
+const BONUS=s=>s.p&&s.p[0]==='#5033cc'||['Your year as a book','Time machine'].includes(s.items[0]&&s.items[0].t);
+function pace(list,D){['Top Albums','Your sound lives in the'].forEach(t=>{const i=at(list,t);if(i>=0)list.splice(i,1)});
+ if(list[0])list[0].dur=6000;if(OPT.allBonus)return;
+ const idx=list.map((s,i)=>BONUS(s)?i:-1).filter(i=>i>=0);if(idx.length<=3)return;
+ const r=mulb(D.yr*977),keep=new Set(idx.map(i=>[r(),i]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1]));
+ for(let k=idx.length-1;k>=0;k--)if(!keep.has(idx[k]))list.splice(idx[k],1)}
 const prevExtra=extraSlides;
-extraSlides=function(list,D,songs,yr){prevExtra(list,D,songs,yr);if(OPT.legacyStory)return;try{countdown(list,D);guessSlide(list,D)}catch(e){console.warn('story',e)}};
+extraSlides=function(list,D,songs,yr){prevExtra(list,D,songs,yr);if(OPT.legacyStory)return;try{pace(list,D);countdown(list,D);guessSlide(list,D)}catch(e){console.warn('story',e)}};
 
 // Share the visible card through the phone's share sheet, or download it where sharing files is unavailable.
 async function shareCard(){const i=cardIdx(),cv=document.querySelectorAll('.sc')[i];if(!cv)return;
@@ -65,6 +73,7 @@ async function shareCard(){const i=cardIdx(),cv=document.querySelectorAll('.sc')
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My Navidrome Wrapped '+D.yr});return 'shared'}}catch(e){if(e&&e.name==='AbortError')return 'cancelled'}
  dl();return 'downloaded'}
 window.shareCard=shareCard;
+experiment('allBonus','Show every enabled bonus slide (normally three per year)');
 const prevBtns=HT.btns;HT.btns=it=>prevBtns(it).replace("<button onclick='dl()'>Download card</button>","<button class='shr' onclick='shareCard()'>Share card</button><button onclick='dl()'>Download</button>");
 const box=document.getElementById('dbg');
 if(box){const row=document.createElement('label');row.className='chk';row.innerHTML='<input type="checkbox" id="legacyStory"> Original story layout (before the redesign)';const input=row.querySelector('input');input.checked=!!OPT.legacyStory;input.onchange=()=>{OPT.legacyStory=input.checked;saveOpt()};box.querySelector('summary').after(row)}

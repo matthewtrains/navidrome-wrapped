@@ -23,7 +23,7 @@ function bookSlide(D){const r=mulb(D.yr*31+D.ar[0][0].length*7),pick=a=>a[Math.f
 const T=['The '+pick(A)+' Year of '+art,D.mins.toLocaleString()+' Minutes of '+g,art+' and the '+pick(A)+' '+pick(N),'A '+pick(A)+' Season of '+g,'The '+pick(N)+' Chronicles'],title=T[Math.floor(r()*T.length)],rom=['I','II','III','IV'];
 return{m:'c',p:['#f7971e','#ee0979','#4a00e0'],s:D.T[0],items:[{k:'h2',t:'Your year as a book'},{k:'h1',t:title},{k:'rows',a:D.T.slice(0,4).map((s,i)=>({s,t:'Chapter '+rom[i]+': '+s.title,sub:s.artist}))},{k:'h2',t:'A story in '+D.plays.toLocaleString()+' plays'}]}}
 function extraSlides(S,D,songs,yr){try{const c=clubOf(songs,D,yr),arts=new Set(songs.map(s=>s.artist)).size;D.pers=c.club[0];
-const traits=[{t:'Artist loyalty',sub:Math.round(c.loy*100)+'% of plays',v:Math.min(1,c.loy*2.5)},{t:'Replay habit',sub:Math.round(c.rep*100)+'% on top 5',v:Math.min(1,c.rep*3.5)},{t:'Variety',sub:arts+' artists',v:Math.min(1,c.vr*2)},{t:'Era',sub:c.my?'median '+c.my:'mixed',v:c.my?Math.max(.1,Math.min(1,c.age/40)):.3}];
+const traits=[{t:'Artist loyalty',sub:Math.round(c.loy*100)+'% of plays',v:Math.min(1,c.loy*2.5)},{t:'Replay habit',sub:Math.round(c.rep*100)+'% on top 5',v:Math.min(1,c.rep*3.5)},{t:'Variety',sub:arts+' artists',v:Math.min(1,c.vr*2)},{t:'Era',sub:c.my?'mostly the '+Math.floor(c.my/10)*10+'s':'mixed',v:c.my?Math.max(.1,Math.min(1,c.age/40)):.3}];
 const club={m:'c',p:['#ffd54a','#ff0080','#7928ca'],s:D.T[3]||D.T[0],items:[{k:'h2',t:'Welcome to the club'},{k:'h1',t:c.club[0]},{k:'h2',t:c.club[1]},{k:'bars',a:traits}]};
 const pi=S.findIndex(s=>s.items[0]&&s.items[0].t==='Your listening personality');if(pi>=0)S[pi]=club;else S.splice(S.length-2,0,club);
 const tm=demo?null:tmSlide(D);if(tm)S.splice(S.length-2,0,tm);
