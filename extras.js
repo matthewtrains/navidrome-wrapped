@@ -26,7 +26,7 @@ function demoCover(i){
  return c
 }
 async function prepareCovers(songs){
- if(!OPT.mosaic)return [];
+ if(!OPT.mosaic&&!OPT.yearPalette)return [];
  const albums=new Map();
  for(const s of songs){
   if(!s.album||(!demo&&!s.coverArt))continue;
@@ -43,7 +43,29 @@ async function prepareCovers(songs){
 }
 
 // Both outputs use the same square drawing, including gutters and clipping.
+experiment('yearPalette','Palette of your year');
+function coverPalette(covers){
+ const colors=[],samples=[];
+ for(const {image} of covers){
+  const choices=palFromImg(image)||[];
+  const color=choices.find(v=>colors.every(other=>Math.hypot(...hx(v).map((n,i)=>n-hx(other)[i]))>65));
+  if(color){colors.push(color);samples.push({image})}
+  if(colors.length===5)break
+ }
+ return {colors,covers:samples}
+}
 function drawSquare(c,it){
+ if(it.colors){
+  const h=900/it.colors.length;
+  it.colors.forEach((color,i)=>{
+   const y=h*i;
+   c.fillStyle=color;rr(c,0,y,900,h-12,(h-12)/2);c.fill();
+   c.fillStyle='#11111d';rr(c,32,y+h/2-45,265,78,39);c.fill();
+   txt(c,color.toUpperCase(),164,y+h/2-30,'bold 44px monospace','#fff','center');
+   imgR(c,it.covers[i].image,900-h+16,y+10,h-32,h-32,(h-32)/2)
+  });
+  return
+ }
  const n=Math.floor(Math.sqrt(it.covers.length)),size=900/n;
  it.covers.slice(0,n*n).forEach(({image},i)=>{
   const x=i%n*size+5,y=Math.floor(i/n)*size+5;
@@ -124,6 +146,11 @@ extraSlides=function(slides,data,songs,yr){
    played.toLocaleString()+' of '+total.toLocaleString()+' tracks played '+(OPT.range==='year'?'this year':'all time'),data.T[0])
  }
  const covers=pending?.covers||[];
+ if(OPT.yearPalette){
+  const palette=coverPalette(covers);
+  if(palette.colors.length>=2)bonusSlide('Palette of your year',{k:'sleeves',...palette},
+   'Colors sampled from your top albums',covers[0].song)
+ }
  if(OPT.mosaic&&covers.length>=4){
   const n=Math.floor(Math.sqrt(covers.length));
   bonusSlide('On your shelf',{k:'sleeves',covers},n*n+' albums in heavy rotation',covers[0].song)
