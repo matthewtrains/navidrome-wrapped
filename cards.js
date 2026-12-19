@@ -1,4 +1,4 @@
-const CP=[['#7928ca','#ff0080'],['#f7971e','#d4145a'],['#0072ff','#00c6ff'],['#11998e','#38ef7d'],['#ff6a00','#ee0979']];
+const CP=[['#7928ca','#ff0080'],['#f7971e','#d4145a'],['#0072ff','#00c6ff'],['#11998e','#38ef7d'],['#ff6a00','#ee0979'],['#ff0080','#7928ca']];
 const cim=(s,z)=>s&&s.coverArt?IM[art(s.coverArt,z)]||null:null;
 const txt=(c,t,x,y,f,fill,al,a)=>{c.font=f;c.fillStyle=fill;c.textAlign=al||'left';c.textBaseline='top';c.globalAlpha=a==null?1:a;c.fillText(t,x,y);c.globalAlpha=1};
 const tf=(c,t,f,w)=>{c.font=f;return fit(c,t,w)};
@@ -44,5 +44,14 @@ T.forEach((s,i)=>{const y=475+i*120;txt(c,tf(c,(i+1)+'. '+s.title,'bold 36px '+m
 dash(1100);[['TOTAL PLAYS',D.plays.toLocaleString()],['MINUTES',D.mins.toLocaleString()],['TOP ARTIST',D.ar[0][0]],['TYPE',D.pers]].forEach((r,i)=>{const y=1130+i*70;txt(c,r[0],190,y,'bold 32px '+mono,k);txt(c,tf(c,r[1],'bold 32px '+mono,430),890,y,'bold 32px '+mono,k,'right')});
 dash(1425);c.fillStyle=k;let x=230,i=0;while(x<850){const w=3+((D.mins*(i+3))%7);c.fillRect(x,1470,w,110);x+=w+4+((i*5)%5);i++}
 txt(c,'THANK YOU FOR LISTENING',540,1600,'28px '+mono,k,'center',.7);foot(c)}
-function drawCards(){const cs=document.querySelectorAll('.sc');[card1,card2,card3,card4,card5].forEach((f,i)=>{if(cs[i]){const c=cs[i].getContext('2d');c.clearRect(0,0,1080,1920);c.save();f(c);c.restore()}})}
+// The Spotify-style summary: top artist art, both top-5 lists, minutes and genre on one card.
+function card0(c){const A=D.arS,acc=OPT.style==='wrapped'&&window.wrappedLook?wrappedLook().c:['#ffd54a','#ff6a9a','#6ae0ff','#b28dff'];cbg(c,CP[5],cim(A[0],600));
+c.save();c.translate(540,470);c.rotate(-.06);c.fillStyle=acc[0];rr(c,-345,-345,690,690,36);c.fill();c.restore();imgR(c,cim(A[0],600),210,140,660,660,28);
+c.fillStyle='rgba(8,6,18,.8)';rr(c,44,900,992,800,44);c.fill();txt(c,'MY '+D.yr+' WRAPPED',540,850,'900 40px system-ui',acc[1],'center');
+const col=(x,title,rows)=>{txt(c,title,x,940,'bold 34px system-ui','#fff','left',.7);rows.slice(0,5).forEach((t,i)=>{const y=1000+i*80;txt(c,String(i+1),x,y,'900 44px system-ui',acc[i%4]);txt(c,tf(c,t,'bold 40px system-ui',390),x+50,y+2,'bold 40px system-ui','#fff')})};
+col(80,'TOP ARTISTS',D.ar.map(a=>a[0]));col(570,'TOP SONGS',D.T.map(s=>s.title));
+txt(c,'MINUTES LISTENED',80,1460,'bold 34px system-ui','#fff','left',.7);txt(c,tf(c,D.mins.toLocaleString(),'900 110px system-ui',460),80,1510,'900 110px system-ui',acc[1]);
+txt(c,'TOP GENRE',570,1460,'bold 34px system-ui','#fff','left',.7);txt(c,tf(c,D.ge[0]?D.ge[0][0]:'-','900 72px system-ui',440),570,1530,'900 72px system-ui',acc[2]);
+foot(c)}
+function drawCards(){const cs=document.querySelectorAll('.sc');[card0,card1,card2,card3,card4,card5].forEach((f,i)=>{if(cs[i]){const c=cs[i].getContext('2d');c.clearRect(0,0,1080,1920);c.save();f(c);c.restore()}})}
 async function loadCardImgs(){const u=new Set();D.T.forEach((s,i)=>s.coverArt&&u.add(art(s.coverArt,i?160:600)));D.arS.forEach((s,i)=>s.coverArt&&u.add(art(s.coverArt,i?160:600)));await Promise.all([...u].map(async x=>{IM[x]=await imgFor(x)}));drawCards()}

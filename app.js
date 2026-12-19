@@ -45,7 +45,7 @@ const row=(s,i,t,sub)=>`<div class='row' data-id='${esc(s.id)}'><span class='rk'
 const kinH=t=>{let i=0;return String(t).split(' ').map(w=>`<span class='w'>${[...w].map(ch=>`<span style='--i:${i++}'>${esc(ch)}</span>`).join('')}</span>`).join(' ')};
 const meterHeight=i=>40+60*Math.abs(Math.sin(i*1.23+.4));
 const HT={h1:it=>it.kin?`<h1 class='kn'>${kinH(it.t)}</h1>`:`<h1>${esc(it.t)}</h1>`,h2:it=>it.vo?'':`<h2>${esc(it.t)}</h2>`,big:it=>it.n!=null?`<div class='big' data-n='${it.n}'>0</div>`:`<div class='big'>${esc(it.t)}</div>`,hero:it=>hero(it.s),rows:it=>`<div>${it.a.map((r,i)=>row(r.s,i,r.t,r.sub)).join('')}</div>`,bars:it=>`<div class="traits">${it.a.map((g,j)=>`<div class="trait" style="--tone:${AC5[j%5]}"><b>${esc(g.t)}</b><small>${esc(g.sub)}</small><div>${Array.from({length:24},(_,i)=>`<i style="height:${meterHeight(i)}%;opacity:${i<Math.round(g.v*24)?1:.2}"></i>`).join('')}</div></div>`).join('')}</div>`,
-cards:()=>`<div id='cw'><div id='cards'>${[0,1,2,3,4].map(()=>`<canvas class='sc' width='1080' height='1920'></canvas>`).join('')}</div><div id='cd'><i class='on'></i><i></i><i></i><i></i><i></i></div></div>`,
+cards:()=>`<div id='cw'><div id='cards'>${[0,1,2,3,4,5].map(()=>`<canvas class='sc' width='1080' height='1920'></canvas>`).join('')}</div><div id='cd'><i class='on'></i><i></i><i></i><i></i><i></i><i></i></div></div>`,
 btns:()=>`<div><button onclick='cs(-1)'>&lsaquo;</button><button onclick='dl()'>Download card</button><button onclick='cs(1)'>&rsaquo;</button><button onclick='makeVideo()'>Make video</button><button onclick='show(0)'>Replay</button></div>`};
 function tally(a,k){const m={};a.forEach(s=>{const x=k(s);if(x)m[x]=(m[x]||0)+s.playCount});return Object.entries(m).sort((p,q)=>q[1]-p[1])}
 function build(songs,yr){ID={};songs.forEach(s=>ID[s.id]=s);
@@ -126,7 +126,7 @@ else if(it.k==='bars'){
  });c.textAlign='center'
 }
 c.restore();y+=o.h+36})}
-function cardIdx(){const e=$('#cards'),c=e.querySelector('.sc'),w=(c?c.clientWidth:0)+16;return w>16?Math.max(0,Math.min(4,Math.round(e.scrollLeft/w))):0}
+function cardIdx(){const e=$('#cards'),c=e.querySelector('.sc'),w=(c?c.clientWidth:0)+16;return w>16?Math.max(0,Math.min(e.querySelectorAll('.sc').length-1,Math.round(e.scrollLeft/w))):0}
 function cs(d){const e=$('#cards'),c=e.querySelector('.sc');e.scrollBy({left:d*(c.clientWidth+16),behavior:'smooth'})}
 function dl(){const i=cardIdx(),c=document.querySelectorAll('.sc')[i];c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-wrapped-card-'+(i+1)+'.png';a.click()})}
 const OPT=Object.assign({range:'all',music:'on',fx:localStorage.getItem('fxmode')||'varied',art:true,beat:true,morph:false,kin:false},JSON.parse(localStorage.getItem('nd3')||'{}'));

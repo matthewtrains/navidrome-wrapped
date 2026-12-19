@@ -38,6 +38,13 @@ function countdown(list,D){
 const prevExtra=extraSlides;
 extraSlides=function(list,D,songs,yr){prevExtra(list,D,songs,yr);if(OPT.legacyStory)return;try{countdown(list,D)}catch(e){console.warn('story',e)}};
 
+// Share the visible card through the phone's share sheet, or download it where sharing files is unavailable.
+async function shareCard(){const i=cardIdx(),cv=document.querySelectorAll('.sc')[i];if(!cv)return;
+ const blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)return;const file=new File([blob],'my-wrapped-'+D.yr+'-'+(i+1)+'.png',{type:'image/png'});
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My Navidrome Wrapped '+D.yr});return 'shared'}}catch(e){if(e&&e.name==='AbortError')return 'cancelled'}
+ dl();return 'downloaded'}
+window.shareCard=shareCard;
+const prevBtns=HT.btns;HT.btns=it=>prevBtns(it).replace("<button onclick='dl()'>Download card</button>","<button class='shr' onclick='shareCard()'>Share card</button><button onclick='dl()'>Download</button>");
 const box=document.getElementById('dbg');
 if(box){const row=document.createElement('label');row.className='chk';row.innerHTML='<input type="checkbox" id="legacyStory"> Original story layout (before the redesign)';const input=row.querySelector('input');input.checked=!!OPT.legacyStory;input.onchange=()=>{OPT.legacyStory=input.checked;saveOpt()};box.querySelector('summary').after(row)}
 })();
