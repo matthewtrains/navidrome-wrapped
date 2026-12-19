@@ -85,8 +85,21 @@ clubOf=function(songs,D,yr){const r=baseClub(songs,D,yr);if(OPT.legacyStory)retu
  const all=[...L,...extra];
  all.sort((x,y)=>y[2]-x[2]);const win=all[0];
  return Object.assign({},r,{club:win,scores:all.map(x=>[x[0],+x[2].toFixed(2)])})}catch(e){console.warn('clubs',e);return r}};
+
+// New this year and comeback artists, from the yearly play-count snapshots saved in this browser.
+function snapOf(y){try{const b=JSON.parse(localStorage.getItem(snapKey(y)));return b&&b.c?b:null}catch(e){return null}}
+function discoverSlides(list,D,yr){if(demo||OPT.hideDiscover||!SNAP.raw.length)return;const p1=snapOf(yr-1);if(!p1)return;const p2=snapOf(yr-2);
+ const by={};SNAP.raw.forEach(s=>{const a=by[s.artist]=by[s.artist]||{now:0,y1:0,y2:0,top:null};a.now+=s.playCount;a.y1+=p1.c[s.id]||0;if(p2)a.y2+=p2.c[s.id]||0;if(!a.top||s.playCount>a.top.playCount)a.top=s});
+ const A=Object.entries(by),slot=Math.max(0,at(list,'Top Artists')+1)||list.length-1,out=[];
+ const fresh=A.filter(([,a])=>a.y1===0&&a.now>=5).sort((x,y)=>y[1].now-x[1].now).slice(0,3);
+ if(fresh.length)out.push({m:'h',p:['#00f5a0','#00d9f5','#7928ca'],s:fresh[0][1].top,motif:'confetti',items:[{k:'h2',t:'New this year'},{k:'h1',t:fresh[0][0]},
+  {k:'rows',a:fresh.map(([n,a])=>({s:a.top,t:n,sub:a.now.toLocaleString()+' plays since you found them'}))},{k:'h2',t:fresh.length>1?'Your three best discoveries of '+yr+'.':'Your best discovery of '+yr+'.'}]});
+ if(p2){const back=A.filter(([,a])=>a.y2>=5&&a.y1-a.y2<=1&&a.now-a.y1>=10).sort((x,y)=>(y[1].now-y[1].y1)-(x[1].now-x[1].y1))[0];
+  if(back){const [n,a]=back;out.push({m:'h',p:['#f7971e','#ff0080','#4a00e0'],s:a.top,motif:'pulse',items:[{k:'h2',t:'The comeback'},{k:'h1',t:n},
+   {k:'rows',a:[{s:a.top,t:'Silent in '+(yr-1),sub:Math.max(0,a.y1-a.y2)+' plays all year'},{s:a.top,t:'Back in '+yr,sub:(a.now-a.y1).toLocaleString()+' plays and counting'}]},{k:'h2',t:'Some artists never really leave.'}]})}}
+ if(out.length)list.splice(slot,0,...out)}
 const prevExtra=extraSlides;
-extraSlides=function(list,D,songs,yr){prevExtra(list,D,songs,yr);if(OPT.legacyStory)return;try{pace(list,D);countdown(list,D);guessSlide(list,D)}catch(e){console.warn('story',e)}};
+extraSlides=function(list,D,songs,yr){prevExtra(list,D,songs,yr);if(OPT.legacyStory)return;try{pace(list,D);countdown(list,D);guessSlide(list,D);discoverSlides(list,D,yr)}catch(e){console.warn('story',e)}};
 
 // Share the visible card through the phone's share sheet, or download it where sharing files is unavailable.
 async function shareCard(){const i=cardIdx(),cv=document.querySelectorAll('.sc')[i];if(!cv)return;
@@ -94,6 +107,7 @@ async function shareCard(){const i=cardIdx(),cv=document.querySelectorAll('.sc')
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'My Navidrome Wrapped '+D.yr});return 'shared'}}catch(e){if(e&&e.name==='AbortError')return 'cancelled'}
  dl();return 'downloaded'}
 window.shareCard=shareCard;
+experiment('hideDiscover','Hide the New this year and comeback slides (they need earlier snapshots)');
 experiment('allBonus','Show every enabled bonus slide (normally three per year)');
 const prevBtns=HT.btns;HT.btns=it=>prevBtns(it).replace("<button onclick='dl()'>Download card</button>","<button class='shr' onclick='shareCard()'>Share card</button><button onclick='dl()'>Download</button>");
 const box=document.getElementById('dbg');
