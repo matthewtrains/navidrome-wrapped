@@ -1,5 +1,8 @@
 # Navidrome Wrapped
 
+> [!CAUTION]
+> **This project is 100% AI coded.** Every line of code in this repository was written by an AI assistant, and the author has not manually reviewed or audited it. It is provided as is, with no warranty. It may contain bugs or security flaws, so review the code before trusting it with your server credentials, and use it at your own risk.
+
 A Spotify Wrapped style story built from your own Navidrome library. It is a static site: everything runs in your browser, and your server address, username and password go only to your own Navidrome server.
 
 ## Deploy on GitHub Pages
