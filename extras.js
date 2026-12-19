@@ -233,7 +233,7 @@ async function downloadArtist(){
    const button=document.createElement('button'),preview=document.createElement('canvas');
    preview.width=216;preview.height=300;
    frame(preview.getContext('2d'),216,300,4200,mkSt('varied',fx));
-   const label=OPT.style==='classic'?fx.name:(OPT.style==='poster'?'Poster':'Space')+' #'+fx.id;
+   const label=OPT.style==='classic'?fx.name:({poster:'Poster',scifi:'Space',wrapped:'Wrapped'}[OPT.style]||'Effect')+' #'+fx.id;
    button.setAttribute('aria-pressed',String(pins.has(fx.id)));
    button.append(preview,(pins.has(fx.id)?'Pinned: ':'Pin: ')+label);
    button.onclick=()=>{
