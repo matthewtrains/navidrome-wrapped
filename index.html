@@ -7,8 +7,8 @@
 .slide{position:absolute;inset:0;display:none;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:10vh 7vw;text-align:center;overflow:hidden}
 .slide.last{padding:6vh 4vw;gap:10px}
 .slide.on{display:flex}.slide>*{max-width:760px;width:100%}
-.slide.on>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
-.slide.on>*:nth-child(2){animation-delay:.12s}.slide.on>*:nth-child(3){animation-delay:.24s}.slide.on>*:nth-child(4){animation-delay:.36s}
+.slide.on>.storyBody>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+.slide.on>.storyBody>*:nth-child(2){animation-delay:.12s}.slide.on>.storyBody>*:nth-child(3){animation-delay:.24s}.slide.on>.storyBody>*:nth-child(4){animation-delay:.36s}
 @keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}}
 @keyframes grow{from{transform:scaleX(0)}}@keyframes spin{to{transform:rotate(360deg)}}
 @keyframes kin{from{opacity:0;transform:translateY(60px) scale(2.2) rotate(-8deg);filter:blur(12px)}}
@@ -16,7 +16,7 @@ h1{font-size:clamp(2.2rem,8vw,4.8rem);font-weight:900;letter-spacing:-.03em;line
 .kn .w{display:inline-block}.kn .w span{display:inline-block;animation:kin .9s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*45ms + .3s)}
 h2{font-size:clamp(1rem,3vw,1.6rem);font-weight:500;opacity:.9}
 .big{font-size:clamp(4rem,20vw,11rem);font-weight:900;letter-spacing:-.05em;line-height:1}
-.slide>.hero{width:min(60vw,300px);aspect-ratio:1;border-radius:12px;box-shadow:0 20px 60px #0009;object-fit:cover;background:#fff3}
+.storyBody>.hero{width:min(60vw,300px);aspect-ratio:1;border-radius:12px;box-shadow:0 20px 60px #0009;object-fit:cover;background:#fff3}
 .row{display:flex;align-items:center;gap:14px;padding:10px 14px;margin:8px 0;background:#ffffff1f;border-radius:12px;text-align:left;cursor:pointer;backdrop-filter:blur(8px);transition:.2s}
 .row:hover{background:#ffffff38;transform:scale(1.02)}
 .rk{font-size:1.6rem;font-weight:900;width:2ch;opacity:.7}
@@ -110,6 +110,21 @@ button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 #pb{height:6px;background:#ffffff1f;border-radius:3px;overflow:hidden}#pb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff0080,#00c6ff);transition:width .3s}
 .rdy{font-size:1.5rem;font-weight:800;margin-top:16px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.tiles div{background:#ffffff14;border-radius:12px;padding:12px 6px;text-align:center}.tiles b{display:block;font-size:1.3rem}.tiles small{opacity:.65;font-size:.64rem;letter-spacing:.06em}
+.slide,.slide.last{padding-block:0;overflow:visible}
+.storyBody{flex:none;display:flex;flex-direction:column;align-items:center;gap:clamp(8px,2vh,18px);overflow-wrap:anywhere}
+.storyBody>*{width:100%;flex:none}
+.storyBody :is(h1,h2,.big){text-shadow:0 2px 10px #000c,0 0 28px #0009}
+.slide.on{background:radial-gradient(ellipse at center,#05051666,transparent 78%)}
+@media(max-width:520px){
+ .row{padding:6px 9px;gap:9px;margin:5px 0}
+ .row b{font-size:.95rem}
+ .storyBody .stk .ly{height:clamp(32px,6vh,58px)!important}
+ .storyBody .garc{max-height:35vh}
+ .storyBody .gb2{width:min(80vw,44vh)}
+ .storyBody .sc{height:min(39vh,100vw)}
+ #cards{padding-inline:calc(50% - min(10.97vh,28.125vw))}
+ .storyBody h1{font-size:clamp(26px,8vw,38px)}
+}
 </style></head><body>
 <canvas id='bg'></canvas><div id='bars'></div><div id='stage'></div><div id='fxn'></div>
 <div id='ctl'><button onclick='goHome()'>Home</button><button id='fxb' onclick='toggleFx()'>FX: Varied</button><button onclick='shuf()'>Shuffle FX</button><button onclick='makeVideo()'>Make video</button></div>
@@ -149,5 +164,5 @@ button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 </section>
 <p class='fine'>Your password only goes to your own Navidrome server. Nothing is uploaded anywhere else.</p>
 </div></div>
-<script src='fx.js?v=9'></script><script src='cards.js?v=8'></script><script src='video.js?v=10'></script><script src='ui.js?v=9'></script><script src='stories.js?v=10'></script><script src='app.js?v=10'></script><script src='fx2.js?v=11'></script><script src='narrate.js?v=12'></script><script src='poster.js?v=13'></script><script src='genres.js?v=15'></script>
+<script src='fx.js?v=9'></script><script src='cards.js?v=8'></script><script src='video.js?v=10'></script><script src='ui.js?v=9'></script><script src='stories.js?v=10'></script><script src='app.js?v=11'></script><script src='fx2.js?v=11'></script><script src='narrate.js?v=12'></script><script src='poster.js?v=13'></script><script src='genres.js?v=15'></script>
 </body></html>
