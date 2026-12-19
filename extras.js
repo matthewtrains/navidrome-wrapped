@@ -1,0 +1,83 @@
+// Extend the story without depending on when the dynamic Space script arrives.
+function experiment(key,label){
+ const row=document.createElement('label');
+ row.className='chk';
+ const input=document.createElement('input');
+ input.type='checkbox';
+ input.id=key;
+ input.checked=!!OPT[key];
+ input.onchange=()=>{OPT[key]=input.checked;saveOpt()};
+ row.append(input,' '+label);
+ $('#dbg').append(row)
+}
+experiment('mosaic','Album-art mosaic');
+
+// The demo has no server. Give each fictional album a local record sleeve.
+function demoCover(i){
+ const c=document.createElement('canvas');
+ c.width=c.height=320;
+ const x=c.getContext('2d'),h=i*137.5;
+ x.fillStyle='hsl('+h+' 68% 36%)';x.fillRect(0,0,320,320);
+ x.translate(160,160);x.rotate(i*.73);
+ for(let j=0;j<8;j++){
+  x.fillStyle='hsl('+(h+90+j*9)+' 87% '+(40+j*6)+'%)';
+  x.beginPath();x.arc(j*14-60,0,154-j*17,0,Math.PI*2);x.fill()
+ }
+ return c
+}
+async function prepareCovers(songs){
+ if(!OPT.mosaic)return [];
+ const albums=new Map();
+ for(const s of songs){
+  if(!s.album||(!demo&&!s.coverArt))continue;
+  const id=s.albumId||JSON.stringify([s.albumArtist||s.artist,s.album]);
+  if(!albums.has(id))albums.set(id,{song:s,plays:0});
+  albums.get(id).plays+=s.playCount
+ }
+ const top=[...albums.values()].sort((a,b)=>b.plays-a.plays).slice(0,16);
+ const covers=await Promise.all(top.map(async({song},i)=>{
+  const image=demo?demoCover(i):await imgFor(art(song.coverArt,320));
+  return image?{image,song}:null
+ }));
+ return covers.filter(Boolean)
+}
+
+// Both outputs use the same square drawing, including gutters and clipping.
+function drawSquare(c,it){
+ const n=Math.floor(Math.sqrt(it.covers.length)),size=900/n;
+ it.covers.slice(0,n*n).forEach(({image},i)=>{
+  const x=i%n*size+5,y=Math.floor(i/n)*size+5;
+  c.save();rr(c,x,y,size-10,size-10,18);c.clip();
+  const w=Math.min(image.width,image.height);
+  c.drawImage(image,(image.width-w)/2,(image.height-w)/2,w,w,x,y,size-10,size-10);
+  c.restore()
+ })
+}
+HT.sleeves=it=>{
+ const c=document.createElement('canvas');c.width=c.height=900;
+ drawSquare(c.getContext('2d'),it);
+ return '<img style="width:min(78vw,46vh,440px)" alt="Album covers" src="'+c.toDataURL()+'">'
+};
+const beforeSleeves=renderSlide;
+renderSlide=function(c,sl,p){
+ const it=sl.items.find(i=>i.k==='sleeves');
+ if(!it)return beforeSleeves(c,sl,p);
+ c.save();c.globalAlpha=ez(p/650);
+ c.fillStyle='#09091999';rr(c,35,315,1010,1290,60);c.fill();
+ txt(c,sl.items[0].t,540,388,'bold 78px system-ui','#fff','center',ez(p/650));
+ txt(c,sl.items[2].t,540,1450,'42px system-ui','#fff','center',ez(p/650));
+ c.translate(90,510);drawSquare(c,it);c.restore()
+};
+function bonusSlide(title,body,caption,song){
+ S.splice(S.length-2,0,{m:'c',p:['#5033cc','#ef4894','#38dcc1'],s:song,
+  items:[{k:'h1',t:title},body,{k:'h2',t:caption}]})
+}
+const beforeExtras=extraSlides;
+extraSlides=function(slides,data,songs,yr){
+ beforeExtras(slides,data,songs,yr);
+ const covers=pending?.covers||[];
+ if(OPT.mosaic&&covers.length>=4){
+  const n=Math.floor(Math.sqrt(covers.length));
+  bonusSlide('On your shelf',{k:'sleeves',covers},n*n+' albums in heavy rotation',covers[0].song)
+ }
+};
