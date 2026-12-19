@@ -104,6 +104,7 @@ function hiddenGems(sorted){
  }
  return rows
 }
+experiment('coverage','Library coverage');
 const beforeExtras=extraSlides;
 extraSlides=function(slides,data,songs,yr){
  beforeExtras(slides,data,songs,yr);
@@ -115,6 +116,12 @@ extraSlides=function(slides,data,songs,yr){
  if(OPT.gems){
   const rows=hiddenGems(data.ts);
   if(rows.length)bonusSlide('Hidden gems',{k:'rows',a:rows},'Just 2–5 plays each. Worth another spin?',rows[0].s)
+ }
+ if(OPT.coverage&&pending?.librarySize){
+  const total=pending.librarySize,played=songs.length;
+  const percent=Math.floor(1000*played/total)/10;
+  bonusSlide('Library coverage',{k:'big',t:percent+'%'},
+   played.toLocaleString()+' of '+total.toLocaleString()+' tracks played '+(OPT.range==='year'?'this year':'all time'),data.T[0])
  }
  const covers=pending?.covers||[];
  if(OPT.mosaic&&covers.length>=4){
