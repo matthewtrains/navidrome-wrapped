@@ -72,9 +72,35 @@ function bonusSlide(title,body,caption,song){
  S.splice(S.length-2,0,{m:'c',p:['#5033cc','#ef4894','#38dcc1'],s:song,
   items:[{k:'h1',t:title},body,{k:'h2',t:caption}]})
 }
+experiment('climber','Biggest climber (requires last year’s snapshot)');
+function biggestClimber(raw,base,yr){
+ if(base?.y!==yr-1||!base.c)return;
+ const shared=raw.filter(s=>base.c[s.id]>0&&s.playCount>0);
+ function ranks(count){
+  const result=new Map();
+  let rank=0,last;
+  shared.slice().sort((a,b)=>count(b)-count(a)).forEach((s,i)=>{
+   if(count(s)!==last)rank=i+1;
+   last=count(s);result.set(s.id,rank)
+  });
+  return result
+ }
+ const before=ranks(s=>Number(base.c[s.id])),now=ranks(s=>s.playCount);
+ let best;
+ for(const song of shared){
+  const from=before.get(song.id),to=now.get(song.id),gain=from-to;
+  if(gain>(best?.gain||0)&&song.playCount>base.c[song.id])best={song,from,to,gain}
+ }
+ return best
+}
 const beforeExtras=extraSlides;
 extraSlides=function(slides,data,songs,yr){
  beforeExtras(slides,data,songs,yr);
+ if(OPT.climber&&!demo){
+  const win=biggestClimber(SNAP.raw,SNAP.base,yr);
+  if(win)bonusSlide('Biggest climber',{k:'h2',t:win.song.title+' · '+win.song.artist},
+   'Lifetime rank: #'+win.from+' to #'+win.to+' since '+(yr-1),win.song)
+ }
  const covers=pending?.covers||[];
  if(OPT.mosaic&&covers.length>=4){
   const n=Math.floor(Math.sqrt(covers.length));
