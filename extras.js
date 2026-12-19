@@ -197,3 +197,56 @@ async function downloadArtist(){
   setTimeout(()=>URL.revokeObjectURL(a.href),30000)
  })
 }
+
+(function effectsGallery(){
+ const box=document.createElement('details');
+ box.id='gallery';
+ box.innerHTML=`<summary>Effects gallery</summary>
+ <p>Pin effects to use them for your story and Shuffle FX. Classic visuals need Varied backgrounds to show individual effects.</p>
+ <input type="search" aria-label="Find effect" placeholder="Find by number or name">
+ <label class="chk"><input type="checkbox"> Pinned only</label>
+ <div class="galleryGrid"></div>
+ <div class="galleryPager"><button>Previous</button><output></output><button>Next</button></div>`;
+ $('#dbg').append(box);
+ const [query,only]=box.querySelectorAll('input'),grid=box.querySelector('.galleryGrid');
+ const [prev,next]=box.querySelectorAll('button'),count=box.querySelector('output');
+ let page=0;
+ const pins=new Set(Array.isArray(OPT.pins)?OPT.pins:[]);
+ const originalPick=pickFx;
+ pickFx=function(mood,last){
+  const pool=LIB.filter(fx=>pins.has(fx.id));
+  if(!pool.length)return originalPick(mood,last);
+  const choices=pool.length>1?pool.filter(fx=>fx!==last):pool;
+  return choices[Math.floor(Math.random()*choices.length)]
+ };
+ function render(){
+  if(!box.open)return;
+  const term=query.value.toLowerCase().trim();
+  const list=LIB.filter(fx=>(!only.checked||pins.has(fx.id))&&
+   (!term||(/^[0-9]+$/.test(term)?String(fx.id)===term:fx.name.toLowerCase().includes(term))));
+  const pages=Math.max(1,Math.ceil(list.length/6));
+  page=Math.max(0,Math.min(page,pages-1));
+  prev.disabled=!page;next.disabled=page===pages-1;
+  count.textContent=list.length?(page+1)+' / '+pages:'No matches';
+  grid.replaceChildren();
+  for(const fx of list.slice(page*6,page*6+6)){
+   const button=document.createElement('button'),preview=document.createElement('canvas');
+   preview.width=216;preview.height=300;
+   frame(preview.getContext('2d'),216,300,4200,mkSt('varied',fx));
+   const label=OPT.style==='classic'?fx.name:(OPT.style==='poster'?'Poster':'Space')+' #'+fx.id;
+   button.setAttribute('aria-pressed',String(pins.has(fx.id)));
+   button.append(preview,(pins.has(fx.id)?'Pinned: ':'Pin: ')+label);
+   button.onclick=()=>{
+    if(pins.has(fx.id))pins.delete(fx.id);else pins.add(fx.id);
+    OPT.pins=[...pins];saveOpt();render()
+   };
+   grid.append(button)
+  }
+ }
+ box.ontoggle=render;
+ prev.onclick=()=>{page--;render()};
+ next.onclick=()=>{page++;render()};
+ query.oninput=only.onchange=()=>{page=0;render()};
+ $('#dbg').addEventListener('change',render);
+ window.addEventListener('load',render)
+})();

@@ -132,6 +132,15 @@ button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 .trait i{flex:1;background:var(--tone);border-radius:6px}
 .drm .drb{height:9px;background:#ffffff26;mask:repeating-linear-gradient(90deg,#000 0 5px,transparent 5px 8px)}
 .drm .drb u{background:linear-gradient(90deg,#2ee59d,#45bbff,#b39dff,#ff5e9c)}
+#gallery{margin:16px 0}
+#gallery summary{padding:10px 0}
+.galleryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(106px,1fr));gap:8px}
+.galleryGrid button{border-radius:14px;padding:5px 5px 10px;margin:0;background:#ffffff15;color:white;font-size:.8rem;overflow-wrap:anywhere}
+.galleryGrid canvas{border-radius:10px;width:100%;display:block;margin-bottom:6px}
+.galleryGrid [aria-pressed=true]{background:#bcfa8d;color:#15132b}
+.galleryPager{display:flex;align-items:center;justify-content:space-between}
+.galleryPager button{font-size:.8rem;padding:10px}
+.galleryPager button:disabled{opacity:.45}
 </style></head><body>
 <canvas id='bg'></canvas><div id='bars'></div><div id='stage'></div><div id='fxn'></div>
 <div id='ctl'><button onclick='goHome()'>Home</button><button id='fxb' onclick='toggleFx()'>FX: Varied</button><button onclick='shuf()'>Shuffle FX</button><button onclick='makeVideo()'>Make video</button></div>
@@ -171,5 +180,5 @@ button.sm{padding:.55em .9em;font-size:.75rem;margin:6px 0 0;flex:none}
 </section>
 <p class='fine'>Your password only goes to your own Navidrome server. Nothing is uploaded anywhere else.</p>
 </div></div>
-<script src='fx.js?v=9'></script><script src='cards.js?v=9'></script><script src='video.js?v=10'></script><script src='ui.js?v=9'></script><script src='stories.js?v=10'></script><script src='app.js?v=16'></script><script src='fx2.js?v=11'></script><script src='narrate.js?v=12'></script><script src='poster.js?v=13'></script><script src='genres.js?v=16'></script><script src='extras.js?v=6'></script>
+<script src='fx.js?v=9'></script><script src='cards.js?v=9'></script><script src='video.js?v=10'></script><script src='ui.js?v=9'></script><script src='stories.js?v=10'></script><script src='app.js?v=16'></script><script src='fx2.js?v=11'></script><script src='narrate.js?v=12'></script><script src='poster.js?v=13'></script><script src='genres.js?v=16'></script><script src='extras.js?v=7'></script>
 </body></html>
