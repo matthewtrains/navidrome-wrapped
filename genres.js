@@ -23,7 +23,7 @@ if(!cl.length){S.splice(S.indexOf(sl),1);return}
 if(k==='stack'){sl.items[bi]={k:'stack',a:cl};if(!sl.items.some(i=>i.k==='h2'))sl.items.splice(1,0,{k:'h2',t:'Stacked just right.'});return}
 sl.items[bi]={k:k==='bubbles'?'gbub':'garc',a:cl};const tag=k==='bubbles'?'Sized by how much you played them.':'Your taste, in full color.',hi=sl.items.findIndex(i=>i.k==='h2');if(hi>=0)sl.items[hi].t=tag;else sl.items.splice(1,0,{k:'h2',t:tag})}catch(e){console.warn('genres slide',e)}};
 initGenres();
-{const s=document.createElement('script');s.src='scifi.js?v=15';document.body.appendChild(s)}
+{const s=document.createElement('script');s.src='scifi.js?v=16';document.body.appendChild(s)}
 (function(){
 const pool=sl=>{const rows=sl.items.find(i=>i.k==='rows');if(rows)return rows.a.map(r=>r.s).filter(Boolean);const g=sl.items.find(i=>i.k==='gbub'||i.k==='garc'||i.k==='stack'||i.k==='bars');if(g){const names=new Set((g.a||[]).map(x=>x.t)),p=(D.ts||[]).filter(s=>names.has(s.genre)).slice(0,40);return p.length?p:(D.T||[])}return null};
 const _show=show;show=function(i){try{const sl=S[i];if(sl){if(sl._s0===undefined)sl._s0=sl.s;if(OPT.rndList){const p=pool(sl);if(p&&p.length){const c=p.filter(s=>!curSong||s.id!==curSong.id),q=c.length?c:p;sl.s=q[Math.floor(Math.random()*q.length)]}}else sl.s=sl._s0}}catch(e){console.warn('random music',e)}return _show(i)};

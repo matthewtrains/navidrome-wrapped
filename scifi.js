@@ -31,6 +31,10 @@ c.fillStyle='#8c95a8';c.fillRect(-.55*s,-.4*s,.3*s,.7*s);c.fillStyle='#f2f5fa';c
 const vg=c.createLinearGradient(0,-.9*s,0,-.6*s);vg.addColorStop(0,'#3a4a7a');vg.addColorStop(1,'#10152e');c.fillStyle=vg;c.beginPath();c.ellipse(.05*s,-.75*s,.26*s,.2*s,0,0,6.2832);c.fill();c.fillStyle='rgba(255,255,255,.5)';c.fillRect(-.05*s,-.85*s,.1*s,.05*s);c.restore()}
 function station(c,s,t){c.save();c.fillStyle='#b9c2d4';c.fillRect(-.12*s,-.9*s,.24*s,1.8*s);for(const d of[-1,1]){c.fillStyle='#2a5bd7';c.fillRect(d>0?.12*s:-1.1*s,-.5*s,.98*s,.18*s);c.fillRect(d>0?.12*s:-1.1*s,.32*s,.98*s,.18*s)}c.strokeStyle='#8c97ad';c.lineWidth=s*.12;c.beginPath();c.ellipse(0,0,.7*s,.7*s,0,0,6.2832);c.stroke();c.lineWidth=s*.04;const a=t*.0005;for(let i=0;i<4;i++){c.beginPath();c.moveTo(0,0);c.lineTo(Math.cos(a+i*1.5708)*.7*s,Math.sin(a+i*1.5708)*.7*s);c.stroke()}c.fillStyle='#e9eef8';c.beginPath();c.arc(0,0,.16*s,0,6.2832);c.fill();c.restore()}
 function scene(c,W,H,t,rc,th,bt,al){
+if(OPT.lowPower){
+ rc={...rc,ns:Math.ceil(rc.ns/4),nn:1,nC:0,ast:false,warp:false,band:false};
+ t*=.18;bt=0;
+}
 if(!(al>0))return;
 const mn=Math.min(W,H),u=mn/800,sd=rc.sd,dh=rc.dh,hh=h=>(h+dh+1)%1,A=a=>pc(hh(th.a1[0]),1,.62,a),B=a=>pc(hh(th.a2[0]),1,.6,a),C3=a=>pc(hh(th.a3[0]),.9,.55,a),side=rc.side,S=rc.S,hx=side?W*.8:W*.2,hy=H*rc.hy;
 c.save();c.globalAlpha=al;c.lineCap='round';
@@ -57,7 +61,7 @@ else if(hero===3){const sx=hx,sy=hy,r=mn*.1*S;c.globalCompositeOperation='lighte
 c.strokeStyle='rgba(255,220,150,.4)';c.lineWidth=2*u;for(let i=0;i<16;i++){const a=i/16*6.2832+t*.00015,l=r*(1.8+.8*Math.sin(t*.001+i*2));c.beginPath();c.moveTo(sx+Math.cos(a)*r*1.1,sy+Math.sin(a)*r*1.1);c.lineTo(sx+Math.cos(a)*(r+l),sy+Math.sin(a)*(r+l));c.stroke()}
 c.globalCompositeOperation='source-over';const g2=c.createRadialGradient(sx-r*.3,sy-r*.3,r*.1,sx,sy,r);g2.addColorStop(0,'#fff8d6');g2.addColorStop(1,'#ffb347');c.fillStyle=g2;c.beginPath();c.arc(sx,sy,r,0,6.2832);c.fill()}
 else if(hero===4){const gx=hx,gy=hy,rot=t*.00006,k=S;c.globalCompositeOperation='lighter';const cg=c.createRadialGradient(gx,gy,0,gx,gy,mn*.12*k);cg.addColorStop(0,'rgba(255,255,255,.8)');cg.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=cg;c.fillRect(gx-mn*.12*k,gy-mn*.12*k,mn*.24*k,mn*.24*k);
-for(let arm=0;arm<3;arm++)for(let j=0;j<110;j++){const a=j*.15+arm*2.0944+rot,r=j*mn*.0033*k,s=(1.2+rn(j+arm*100)*1.6)*u;c.fillStyle=(arm%2?B:A)((1-j/110)*.85);c.fillRect(gx+Math.cos(a)*r-s/2,gy+Math.sin(a)*r*.5-s/2,s,s)}c.globalCompositeOperation='source-over'}
+for(let arm=0;arm<3;arm++)for(let j=0;j<110;j+=OPT.lowPower?4:1){const a=j*.15+arm*2.0944+rot,r=j*mn*.0033*k,s=(1.2+rn(j+arm*100)*1.6)*u;c.fillStyle=(arm%2?B:A)((1-j/110)*.85);c.fillRect(gx+Math.cos(a)*r-s/2,gy+Math.sin(a)*r*.5-s/2,s,s)}c.globalCompositeOperation='source-over'}
 else if(hero===5){const R=mn*.2*S,px=hx,py=hy;planetBody(c,px,py,R,['#ffb27a','#c2411b','#2a0b06'],t,false);c.save();c.beginPath();c.arc(px,py,R,0,6.2832);c.clip();c.globalCompositeOperation='lighter';c.strokeStyle='rgba(255,170,60,'+(.55+.2*Math.sin(t*.003)).toFixed(2)+')';c.lineWidth=R*.025;for(let i=0;i<9;i++){let x=px+(rn(sd+i)-.5)*R,y=py+(rn(sd+i+9)-.5)*R;c.beginPath();c.moveTo(x,y);for(let j=0;j<6;j++){x+=(rn(sd+i*7+j)-.5)*R*.5;y+=(rn(sd+i*5+j+3)-.5)*R*.5;c.lineTo(x,y)}c.stroke()}c.restore();c.strokeStyle='rgba(255,100,40,.45)';c.lineWidth=R*.05;c.beginPath();c.arc(px,py,R,0,6.2832);c.stroke()}
 else if(hero===6){const R=mn*.2*S,px=hx,py=hy;planetBody(c,px,py,R,['#f4f4f6','#9a9aa8','#2e2e3a'],t,false);c.save();c.beginPath();c.arc(px,py,R,0,6.2832);c.clip();for(let i=0;i<14;i++){const cx=px+(rn(sd+i)-.5)*R*1.6,cy=py+(rn(sd+i+20)-.5)*R*1.6,cr=R*(.05+rn(sd+i+40)*.12);c.fillStyle='rgba(0,0,0,.22)';c.beginPath();c.arc(cx,cy,cr,0,6.2832);c.fill();c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=cr*.2;c.beginPath();c.arc(cx,cy,cr,2.4,4.6);c.stroke()}c.restore()}
 else if(hero===7){const cx=hx,cy=hy,r0=mn*.12*S,a=t*.0004;c.globalCompositeOperation='lighter';[[0,mn*.07*S,'255,230,170'],[3.1416,mn*.045*S,'150,190,255']].forEach(q=>{const x=cx+Math.cos(a+q[0])*r0,y=cy+Math.sin(a+q[0])*r0*.45,r=q[1],g=c.createRadialGradient(x,y,r*.3,x,y,r*4);g.addColorStop(0,'rgba('+q[2]+',.7)');g.addColorStop(1,'rgba('+q[2]+',0)');c.fillStyle=g;c.fillRect(x-r*4,y-r*4,r*8,r*8);c.fillStyle='#fff';c.beginPath();c.arc(x,y,r,0,6.2832);c.fill()});c.globalCompositeOperation='source-over'}
@@ -79,11 +83,15 @@ const ck=((t+rn(sd)*rc.ck)%rc.ck)/rc.ck;if(ck<.2*7000/rc.ck+.03){const pr=Math.m
 c.restore()}
 const eid=fx=>{if(!fx||fx.id==null)return 1;const n=Number(fx.id);return(isFinite(n)&&n>0)?((Math.floor(n)-1)%500)+1:hs(fx.id)};
 function scifiFrame(c,W,H,t,st){
+if(OPT.lowPower && st===L){
+ if(st.lastSpace===st.fx && t-st.lastPaint<80)return;
+ st.lastPaint=t;st.lastSpace=st.fx;
+}
 st.pal=st.pal.map((q,i)=>q.map((v,k)=>v+(st.tgt[i][k]-v)*st.lr));
 const th=theme(st.pal),bt=OPT.beat?BEAT.v:0;
 c.globalCompositeOperation='source-over';c.globalAlpha=1;c.setLineDash([]);
 const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#010208');g.addColorStop(.6,pc(th.bg[0],.6,.07));g.addColorStop(1,'#000');c.fillStyle=g;c.fillRect(0,0,W,H);
-let k=st.prev?Math.min(1,(t-st.t0)/900):1;if(!isFinite(k))k=1;
+let k=st.prev&&!OPT.lowPower?Math.min(1,(t-st.t0)/900):1;if(!isFinite(k))k=1;
 if(st.prev&&k<1)scene(c,W,H,t,recipe(eid(st.prev)),th,bt,1-k);
 scene(c,W,H,t,recipe(eid(st.fx)),th,bt,st.prev?k:1);c.globalAlpha=1}
 try{if(typeof LIB!=='undefined'&&typeof gen==='function'&&LIB.length<500)for(let i=LIB.length;i<500;i++)LIB.push(gen(i+1))}catch(e){console.warn('lib500',e)}
@@ -93,4 +101,12 @@ try{if(!localStorage.getItem('v15d')){OPT.style='classic';localStorage.setItem('
 if(!OPT.style)OPT.style='classic';
 const vs=document.getElementById('vstyle');if(vs){vs.innerHTML=`<option value='classic'>Classic (glow and particles), default</option><option value='poster'>Poster (flat color and big shapes)</option><option value='scifi'>Space (ships, planets, black holes)</option>`;vs.value=OPT.style;vs.onchange=()=>{OPT.style=vs.value;saveOpt()}}
 window.__spaceRecipe=recipe;
+const low=document.createElement('label');
+low.className='chk';
+low.innerHTML='<input id="lowPower" type="checkbox"> Low power / reduced motion (Space)';
+$('#dbg').append(low);
+const input=low.firstChild;
+if(OPT.lowPower==null)OPT.lowPower=matchMedia('(prefers-reduced-motion: reduce)').matches;
+input.checked=OPT.lowPower;
+input.onchange=()=>{OPT.lowPower=input.checked;saveOpt()};
 })();
