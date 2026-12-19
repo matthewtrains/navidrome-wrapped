@@ -156,3 +156,44 @@ extraSlides=function(slides,data,songs,yr){
   bonusSlide('On your shelf',{k:'sleeves',covers},n*n+' albums in heavy rotation',covers[0].song)
  }
 };
+
+experiment('artistCard','Top artist trading card download');
+const standardButtons=HT.btns;
+HT.btns=it=>standardButtons(it).replace('</div>',OPT.artistCard?
+ '<button id="artistDownload" onclick="downloadArtist()">Artist card PNG</button></div>':'</div>');
+
+async function artistCanvas(){
+ const canvas=document.createElement('canvas');
+ canvas.width=1000;canvas.height=1400;
+ const c=canvas.getContext('2d'),[name,plays]=D.ar[0],song=D.arS[0];
+ const tracks=D.ts.filter(s=>s.artist===name),year=D.yr;
+ const state=mkSt(OPT.fx,S[0].fx);
+ const image=demo?demoCover(6):song.coverArt?await imgFor(art(song.coverArt,800)):null;
+ frame(c,1000,1400,3600,state);
+ c.fillStyle='#090913db';rr(c,36,36,928,1328,56);c.fill();
+ c.strokeStyle='#ffe495';c.lineWidth=6;c.stroke();
+ const label=(t,y,size,color='#fff')=>{
+  const f='bold '+size+'px system-ui';
+  txt(c,tf(c,t,f,810),500,y,f,color,'center')
+ };
+ label('NO. 01   /   TOP ARTIST   /   '+year,85,36,'#ffe495');
+ if(image)imgR(c,image,100,176,800,800,38);
+ else{
+  c.fillStyle='#5633c9';rr(c,100,176,800,800,38);c.fill();
+  label([...name][0].toUpperCase(),350,380)
+ }
+ label(name,1000,76);
+ label(plays.toLocaleString()+' plays   /   '+tracks.length+' tracks',1110,42,'#ffe495');
+ label('Top track: '+song.title,1190,36);
+ label('NAVIDROME WRAPPED',1290,26,'#ffe495');
+ return canvas
+}
+async function downloadArtist(){
+ const canvas=await artistCanvas();
+ canvas.toBlob(blob=>{
+  if(!blob)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download='wrapped-top-artist.png';a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+ })
+}
